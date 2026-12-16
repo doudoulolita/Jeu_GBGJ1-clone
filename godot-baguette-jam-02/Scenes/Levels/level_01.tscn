@@ -26,6 +26,128 @@ albedo_color = Color(0.61280864, 0.4213243, 0.9345876, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqvmy"]
 size = Vector3(8.051727, 0.25097656, 10.2089)
 
+[sub_resource type="Animation" id="Animation_7j1n4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.4726026, 0, 1.6631756)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.6950643, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_md046"]
+resource_name = "bonhomme_deplacement"
+length = 12.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.96564, 7.766667, 8.775717, 9.109049, 9.781641, 10.175716, 10.746256, 10.767693, 11.775179),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(2.4726026, 0, 1.6631756), Vector3(-1.6339462, 0, 0.38339543), Vector3(-1.6339462, 0, -5.318321), Vector3(-1.4998798, 0.42993268, -5.8264236), Vector3(-1.4998798, 0.42993268, -5.8264236), Vector3(-1.4998798, 0.81776726, -6.022735), Vector3(-1.4998798, 0.81776726, -6.022735), Vector3(-1.4998798, 1.2008138, -6.314808), Vector3(-1.4855156, 1.1816616, -6.271715), Vector3(-1.4855156, 0.319807, -6.745735)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.96564),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -2.6950643, 0), Vector3(0, -2.6950643, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7j1n4"]
+_data = {
+&"RESET": SubResource("Animation_7j1n4"),
+&"bonhomme_deplacement": SubResource("Animation_md046")
+}
+
+[sub_resource type="Animation" id="Animation_bn014"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(2.963092, 0, 1.3572721)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -2.5723686, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_l7iqe"]
+resource_name = "mr_patate_deplacement"
+length = 17.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.0087705, 4.0249777, 5.0212593, 5.4994745, 6.017541, 7.013822, 7.57174, 8.010104, 8.528171, 8.767278, 9.006386, 10.002667, 13.028696, 14.005052, 14.961482, 15.97769, 15.997615, 17),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(2.963092, 0, 1.3572721), Vector3(1.4515622, 0, -0.40298975), Vector3(0.92897916, 0.57446134, -0.40298975), Vector3(0.92897916, 0.57446134, -0.40298975), Vector3(0.92897916, 0.99114925, -0.7522788), Vector3(0.92897916, 0.87789404, -1.2800072), Vector3(0.7465832, 0.87789404, -2.328783), Vector3(0.7465832, 0.83927536, -2.775991), Vector3(0.7465832, 0.5795554, -3.0376122), Vector3(1.0050108, 0.5795554, -3.037612), Vector3(1.2870436, 0.4557207, -3.1576853), Vector3(1.5690775, -0.0068507195, -3.2777593), Vector3(1.7190435, -0.0068507195, -3.696329), Vector3(-0.5805571, -0.0068507195, -5.361244), Vector3(-0.7693876, 0.41462284, -5.8240175), Vector3(-0.7693875, 0.808794, -6.0246224), Vector3(-0.8789489, 1.1945382, -6.197421), Vector3(-0.8810971, 1.199025, -6.13928), Vector3(-0.8810971, 0.4748718, -6.742741)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 6.017541, 7.5916653, 7.6315165, 8.049955, 9.026311, 9.524452, 10.022593, 13.011437, 14.027644),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -2.5723686, 0), Vector3(0, -2.5723686, 0), Vector3(0, -2.5723686, 0), Vector3(0, 3.086692, 0), Vector3(0, 2.253463, 0), Vector3(0, 2.0648427, 0), Vector3(0, 2.6476305, 0), Vector3(0, 4.1085052, 0), Vector3(0, 4.1085052, 0), Vector3(0, 3.2323499, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bn014"]
+_data = {
+&"RESET": SubResource("Animation_bn014"),
+&"mr_patate_deplacement": SubResource("Animation_l7iqe")
+}
+
 [sub_resource type="Animation" id="Animation_6ag6h"]
 length = 0.001
 tracks/0/type = "value"
@@ -55,7 +177,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_uvcnl"]
 resource_name = "poney_deplacement"
-length = 10.0
+length = 14.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -63,10 +185,10 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 5.638333, 7.024875, 10),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 5.638333, 7.024875, 10, 10.389999, 10.393333, 10.6, 11.18, 11.4, 12, 12.2, 12.59),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(3.4107802, 0, 1.0614346), Vector3(2.248893, 0, -2.5411472), Vector3(2.05596, 0, -3.4594002), Vector3(-0.7354357, 0, -5.174945)]
+"values": [Vector3(3.4107802, 0, 1.0614346), Vector3(2.248893, 0, -2.5411472), Vector3(2.05596, 0, -3.4594002), Vector3(-0.7354357, 0, -5.174945), Vector3(-0.7354357, 0.43137786, -5.731222), Vector3(-0.7354357, 0.50561523, -5.745013), Vector3(-0.7354357, 0.50561523, -5.745013), Vector3(-0.9253466, 0.81505585, -6.0030165), Vector3(-0.9253466, 0.81505585, -6.0030165), Vector3(-1.1040881, 1.1571884, -6.1590834), Vector3(-1.1040881, 1.1571884, -6.1590834), Vector3(-1.1040881, 0.16539383, -6.9043226)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -136,7 +258,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3027225, 0, 2.6858542)
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, -3.430709, 0, -4.1303406)
 
 [node name="Jouet-humain" parent="." unique_id=1504966411 instance=ExtResource("9_j5tiy")]
-transform = Transform3D(-1.4599656, 0, 0.34423888, 0, 1.5, 0, -0.34423888, 0, -1.4599656, 3.54143, 0, 1.6209848)
+transform = Transform3D(-1.3529276, 0, -0.6477553, 0, 1.5000001, 0, 0.6477553, 0, -1.3529276, 2.4726026, 0, 1.6631756)
 
 [node name="Skeleton3D" parent="Jouet-humain/jouet_humain_04/rig_bonhomme" parent_id_path=PackedInt32Array(1504966411, 904455718, 993627423) index="0" unique_id=1439108794]
 bones/8/rotation = Quaternion(0.9561841, -6.9800855e-08, 2.2797194e-07, -0.29276612)
@@ -272,6 +394,10 @@ bones/221/scale = Vector3(0.99999994, 24.442717, 1)
 [node name="AnimationPlayer" parent="Jouet-humain/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=1615642370]
 autoplay = &"rig_bonhomme_marche"
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Jouet-humain" unique_id=428309464]
+libraries/ = SubResource("AnimationLibrary_7j1n4")
+autoplay = &"bonhomme_deplacement"
+
 [node name="Television" parent="." unique_id=893040426 instance=ExtResource("10_j0t0u")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.6902218, 0, 0.22228193)
 
@@ -288,10 +414,15 @@ autoplay = &"fenetre-basAction"
 transform = Transform3D(0.81, 0, 0, 0, 0.81, 0, 0, 0, 0.81, -1.1508427, 0, -6.0096583)
 
 [node name="Mr_patate" parent="." unique_id=905935729 instance=ExtResource("13_ge2ro")]
-transform = Transform3D(-1.4720302, 0, -0.28831816, 0, 1.5, 0, 0.28831816, 0, -1.4720302, 2.963092, 0, 1.3572721)
+transform = Transform3D(-1.2634794, 0, -0.8084679, 0, 1.4999999, 0, 0.8084679, 0, -1.2634794, 2.963092, 0, 1.3572721)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Mr_patate" unique_id=79695755]
+libraries/ = SubResource("AnimationLibrary_bn014")
+autoplay = &"mr_patate_deplacement"
 
 [node name="Player" parent="." unique_id=455204934 instance=ExtResource("13_flehy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4674654, 0, 1.2876694)
+visible = false
 
 [node name="Mur_gauche_fenetre" parent="." unique_id=1317970025 instance=ExtResource("14_flehy")]
 transform = Transform3D(0.75635856, 0, 0, 0, 1, 0, 0, 0, 1, -2.914992, 0, -6.338173)
@@ -301,18 +432,22 @@ transform = Transform3D(1.5114595, 0, 0, 0, 1, 0, 0, 0, 1, 1.737586, 0, -6.35885
 
 [node name="Mur_haut_fenetre" parent="." unique_id=855655458 instance=ExtResource("14_flehy")]
 transform = Transform3D(0.42773715, 0, 0, 0, 0.115616806, 0, 0, 0, 1, -1.152, 2.649763, -6.359)
+visible = false
 
 [node name="Mur_bas_fenetre" parent="." unique_id=312872158 instance=ExtResource("14_flehy")]
 transform = Transform3D(0.42773715, 0, 0, 0, 0.32341027, 0, 0, 0, 1, -1.152, 0.018, -6.359)
 
 [node name="Mur_gauche" parent="." unique_id=2111385646 instance=ExtResource("14_flehy")]
 transform = Transform3D(-1.4710015e-07, 0, 1, 0, 1, 0, -3.3652592, 0, -4.371139e-08, -3.942031, 0, -1.269488)
+visible = false
 
 [node name="Mur_droite" parent="." unique_id=385358496 instance=ExtResource("14_flehy")]
 transform = Transform3D(-1.4710015e-07, 0, 1, 0, 1, 0, -3.3652592, 0, -4.371139e-08, 3.8972912, 0, -1.269488)
+visible = false
 
 [node name="Mur_devant" parent="." unique_id=110938041 instance=ExtResource("14_flehy")]
 transform = Transform3D(2.64323, 0, 0, 0, 1, 0, 0, 0, 1, -0.007379532, 0, 3.7215114)
+visible = false
 
 [node name="Horloge" parent="." unique_id=751728715 instance=ExtResource("15_fj6kk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6946611, 1.4564791, -6.216436)
@@ -328,6 +463,7 @@ autoplay = &"aiguille-grandeAction"
 
 [node name="Cheminée" parent="." unique_id=154047686 instance=ExtResource("16_uvcnl")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 3.5606422, 0, -2.1631851)
+visible = false
 
 [node name="Boss" parent="." unique_id=1155427576 instance=ExtResource("16_md046")]
 transform = Transform3D(-2.1175168, 0, -1.3289553, 0, 2.5, 0, 1.3289553, 0, -2.1175168, 1.7889342, 0, 1.8667135)
