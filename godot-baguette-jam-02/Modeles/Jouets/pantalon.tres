@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c1th4p6jm550g"]
+
+[resource]
+resource_name = "pantalon"
+cull_mode = 2
+albedo_color = Color(0.25647783, 0.18259835, 0.5442964, 1)
+roughness = 0.5

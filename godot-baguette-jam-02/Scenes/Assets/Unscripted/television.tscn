@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://tos553b33mdv"]
+
+[ext_resource type="PackedScene" uid="uid://ccgu2porqs4ne" path="res://Modeles/Meubles/television.glb" id="1_xfdjj"]
+[ext_resource type="PackedScene" uid="uid://b56gvdh4l730o" path="res://Modeles/Meubles/television-colonly.glb" id="2_35cqy"]
+
+[node name="Television" type="Node3D" unique_id=893040426]
+
+[node name="television2" parent="." unique_id=1011766157 instance=ExtResource("1_xfdjj")]
+
+[node name="television-colonly2" parent="." unique_id=1725916657 instance=ExtResource("2_35cqy")]
+
+[node name="television" parent="television-colonly2" index="0" unique_id=75642635]
+collision_mask = 62
+
+[node name="Label3D" type="Label3D" parent="." unique_id=432814279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8833808, 0.045272827)
+text = "Score"
+font_size = 84
+
+[editable path="television2"]
+[editable path="television-colonly2"]

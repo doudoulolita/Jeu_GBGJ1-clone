@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://7rj0b6t1k8dw"]
+
+[ext_resource type="PackedScene" uid="uid://bb7tpf1cwatrg" path="res://Modeles/Meubles/etagere-petite.glb" id="1_7emwd"]
+[ext_resource type="PackedScene" uid="uid://b4b4fxns2iavq" path="res://Modeles/Meubles/etagere-petite-colonly.glb" id="2_qayhv"]
+
+[node name="Etagere-petite" type="Node3D" unique_id=143787139]
+
+[node name="etagere-petite2" parent="." unique_id=1966462017 instance=ExtResource("1_7emwd")]
+
+[node name="etagere-petite-colonly2" parent="." unique_id=522618314 instance=ExtResource("2_qayhv")]
+
+[node name="etagere-petite" parent="etagere-petite-colonly2" index="0" unique_id=1707592491]
+collision_mask = 62
+
+[editable path="etagere-petite2"]
+[editable path="etagere-petite-colonly2"]

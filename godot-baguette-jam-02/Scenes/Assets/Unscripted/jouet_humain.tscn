@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://k58ej8q2uyp4"]
+
+[ext_resource type="PackedScene" uid="uid://5dcjjbj3tig2" path="res://Modeles/Jouets/jouet_humain_04.glb" id="1_63ggd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pe210"]
+radius = 0.075683594
+height = 0.32440186
+
+[node name="Jouet-humain" type="CharacterBody3D" unique_id=1504966411]
+collision_layer = 8
+collision_mask = 23
+
+[node name="jouet_humain_04" parent="." unique_id=904455718 instance=ExtResource("1_63ggd")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1884090707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15505981, 0)
+shape = SubResource("CapsuleShape3D_pe210")

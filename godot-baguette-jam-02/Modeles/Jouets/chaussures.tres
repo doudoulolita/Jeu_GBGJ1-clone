@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cm63cgclhl6dp"]
+
+[resource]
+resource_name = "chaussures"
+cull_mode = 2
+albedo_color = Color(0.090357594, 0.0417987, 0.19619407, 1)
+roughness = 0.5

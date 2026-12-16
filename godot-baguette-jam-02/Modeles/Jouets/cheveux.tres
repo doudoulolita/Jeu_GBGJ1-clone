@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://crxygar0r5ncr"]
+
+[resource]
+resource_name = "cheveux"
+cull_mode = 2
+albedo_color = Color(0.15822123, 0.05797241, 0.056059495, 1)
+roughness = 0.5

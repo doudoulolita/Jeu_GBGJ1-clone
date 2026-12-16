@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bo3fmw85jcl4s"]
+
+[resource]
+resource_name = "peau_foncee"
+cull_mode = 2
+albedo_color = Color(0.3037909, 0.2131524, 0.17966023, 1)
+roughness = 0.5

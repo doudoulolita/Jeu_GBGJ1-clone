@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cly0fqcviluhs"]
+
+[ext_resource type="PackedScene" uid="uid://ck52vna7ufcyh" path="res://Modeles/Meubles/cheminee.glb" id="1_7ynpq"]
+[ext_resource type="PackedScene" uid="uid://bkd6u1f7ib8hn" path="res://Modeles/Meubles/cheminee-colonly.glb" id="2_d1223"]
+[ext_resource type="PackedScene" uid="uid://ndhgplcajsvp" path="res://Modeles/Meubles/buches.glb" id="3_2gj6y"]
+[ext_resource type="PackedScene" uid="uid://qpacm3gied26" path="res://Modeles/Meubles/buches-colonly.glb" id="4_davdi"]
+
+[node name="Cheminée" type="Node3D" unique_id=154047686]
+
+[node name="cheminee2" parent="." unique_id=866468761 instance=ExtResource("1_7ynpq")]
+
+[node name="cheminee-colonly2" parent="." unique_id=1702068319 instance=ExtResource("2_d1223")]
+
+[node name="buches2" parent="." unique_id=1270672425 instance=ExtResource("3_2gj6y")]
+
+[node name="buches-colonly2" parent="." unique_id=789451538 instance=ExtResource("4_davdi")]
