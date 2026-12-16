@@ -422,7 +422,6 @@ autoplay = &"mr_patate_deplacement"
 
 [node name="Player" parent="." unique_id=455204934 instance=ExtResource("13_flehy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4674654, 0, 1.2876694)
-visible = false
 
 [node name="Mur_gauche_fenetre" parent="." unique_id=1317970025 instance=ExtResource("14_flehy")]
 transform = Transform3D(0.75635856, 0, 0, 0, 1, 0, 0, 0, 1, -2.914992, 0, -6.338173)
@@ -432,22 +431,18 @@ transform = Transform3D(1.5114595, 0, 0, 0, 1, 0, 0, 0, 1, 1.737586, 0, -6.35885
 
 [node name="Mur_haut_fenetre" parent="." unique_id=855655458 instance=ExtResource("14_flehy")]
 transform = Transform3D(0.42773715, 0, 0, 0, 0.115616806, 0, 0, 0, 1, -1.152, 2.649763, -6.359)
-visible = false
 
 [node name="Mur_bas_fenetre" parent="." unique_id=312872158 instance=ExtResource("14_flehy")]
 transform = Transform3D(0.42773715, 0, 0, 0, 0.32341027, 0, 0, 0, 1, -1.152, 0.018, -6.359)
 
 [node name="Mur_gauche" parent="." unique_id=2111385646 instance=ExtResource("14_flehy")]
 transform = Transform3D(-1.4710015e-07, 0, 1, 0, 1, 0, -3.3652592, 0, -4.371139e-08, -3.942031, 0, -1.269488)
-visible = false
 
 [node name="Mur_droite" parent="." unique_id=385358496 instance=ExtResource("14_flehy")]
 transform = Transform3D(-1.4710015e-07, 0, 1, 0, 1, 0, -3.3652592, 0, -4.371139e-08, 3.8972912, 0, -1.269488)
-visible = false
 
 [node name="Mur_devant" parent="." unique_id=110938041 instance=ExtResource("14_flehy")]
 transform = Transform3D(2.64323, 0, 0, 0, 1, 0, 0, 0, 1, -0.007379532, 0, 3.7215114)
-visible = false
 
 [node name="Horloge" parent="." unique_id=751728715 instance=ExtResource("15_fj6kk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6946611, 1.4564791, -6.216436)
@@ -463,7 +458,6 @@ autoplay = &"aiguille-grandeAction"
 
 [node name="Cheminée" parent="." unique_id=154047686 instance=ExtResource("16_uvcnl")]
 transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 3.5606422, 0, -2.1631851)
-visible = false
 
 [node name="Boss" parent="." unique_id=1155427576 instance=ExtResource("16_md046")]
 transform = Transform3D(-2.1175168, 0, -1.3289553, 0, 2.5, 0, 1.3289553, 0, -2.1175168, 1.7889342, 0, 1.8667135)
