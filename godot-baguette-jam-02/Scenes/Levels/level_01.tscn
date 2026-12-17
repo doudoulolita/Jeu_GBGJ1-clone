@@ -260,7 +260,11 @@ transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 
 [node name="Jouet-humain" parent="." unique_id=1504966411 instance=ExtResource("9_j5tiy")]
 transform = Transform3D(-1.3529276, 0, -0.6477553, 0, 1.5000001, 0, 0.6477553, 0, -1.3529276, 2.4726026, 0, 1.6631756)
 
-[node name="Skeleton3D" parent="Jouet-humain/jouet_humain_04/rig_bonhomme" parent_id_path=PackedInt32Array(1504966411, 904455718, 993627423) index="0" unique_id=1439108794]
+[node name="Area_bonhomme" parent="Jouet-humain" index="0" unique_id=787066819]
+collision_layer = 8
+collision_mask = 23
+
+[node name="Skeleton3D" parent="Jouet-humain/jouet_humain_04/rig_bonhomme" parent_id_path=PackedInt32Array(1504966411, 904455718, 525924959) index="0" unique_id=978428388]
 bones/8/rotation = Quaternion(0.9561841, -6.9800855e-08, 2.2797194e-07, -0.29276612)
 bones/9/position = Vector3(-1.9807804e-09, 3.0268055e-09, 1.4882713e-09)
 bones/20/rotation = Quaternion(0.9561841, 6.9800855e-08, -2.2797194e-07, -0.29276612)
@@ -391,10 +395,10 @@ bones/221/position = Vector3(-0.054114696, 0.005213163, 0.1664226)
 bones/221/rotation = Quaternion(-0.14511605, 0.954742, 0.10056251, 0.23936632)
 bones/221/scale = Vector3(0.99999994, 24.442717, 1)
 
-[node name="AnimationPlayer" parent="Jouet-humain/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=1615642370]
+[node name="AnimationPlayer" parent="Jouet-humain/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=632872243]
 autoplay = &"rig_bonhomme_marche"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Jouet-humain" unique_id=428309464]
+[node name="AnimationPlayer3" type="AnimationPlayer" parent="Jouet-humain" unique_id=428309464]
 libraries/ = SubResource("AnimationLibrary_7j1n4")
 autoplay = &"bonhomme_deplacement"
 
@@ -404,10 +408,10 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.6
 [node name="Fenetre" parent="." unique_id=490837997 instance=ExtResource("8_bmcj7")]
 transform = Transform3D(0.68, 0, 0, 0, 0.68, 0, 0, 0, 0.68, -1.1508422, 0.97077894, -6.250871)
 
-[node name="AnimationPlayer" parent="Fenetre/fenetre-bas-colonly2" parent_id_path=PackedInt32Array(490837997, 306954916) index="1" unique_id=41243385]
+[node name="AnimationPlayer" parent="Fenetre/fenetre-bas-colonly2" parent_id_path=PackedInt32Array(490837997, 306954916) index="1" unique_id=1693748469]
 autoplay = &"fenetre-bas-colonlyAction"
 
-[node name="AnimationPlayer" parent="Fenetre/fenetre-bas2" parent_id_path=PackedInt32Array(490837997, 1670374479) index="1" unique_id=2125706902]
+[node name="AnimationPlayer" parent="Fenetre/fenetre-bas2" parent_id_path=PackedInt32Array(490837997, 1670374479) index="1" unique_id=2116434858]
 autoplay = &"fenetre-basAction"
 
 [node name="Etagere-petite" parent="." unique_id=143787139 instance=ExtResource("12_g38v2")]
@@ -416,7 +420,7 @@ transform = Transform3D(0.81, 0, 0, 0, 0.81, 0, 0, 0, 0.81, -1.1508427, 0, -6.00
 [node name="Mr_patate" parent="." unique_id=905935729 instance=ExtResource("13_ge2ro")]
 transform = Transform3D(-1.2634794, 0, -0.8084679, 0, 1.4999999, 0, 0.8084679, 0, -1.2634794, 2.963092, 0, 1.3572721)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Mr_patate" unique_id=79695755]
+[node name="AnimationPlayer4" type="AnimationPlayer" parent="Mr_patate" unique_id=79695755]
 libraries/ = SubResource("AnimationLibrary_bn014")
 autoplay = &"mr_patate_deplacement"
 
@@ -447,13 +451,13 @@ transform = Transform3D(2.64323, 0, 0, 0, 1, 0, 0, 0, 1, -0.007379532, 0, 3.7215
 [node name="Horloge" parent="." unique_id=751728715 instance=ExtResource("15_fj6kk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6946611, 1.4564791, -6.216436)
 
-[node name="aiguille-grande" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="0" unique_id=1660895065]
+[node name="aiguille-grande" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="0" unique_id=225614210]
 transform = Transform3D(-1, 8.742278e-08, 1.7083193e-14, -8.742278e-08, -1, -2.6871768e-07, -6.408853e-15, -2.6871768e-07, 1, 0, 0.40877444, 0.07818193)
 
-[node name="aiguille-petite" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="1" unique_id=1096585303]
+[node name="aiguille-petite" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="1" unique_id=673035303]
 transform = Transform3D(-1, -1.509958e-07, 0, 1.509958e-07, -1, 0, 0, 0, 1, 0, 0.40877444, 0.07818193)
 
-[node name="AnimationPlayer" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="3" unique_id=1407936075]
+[node name="AnimationPlayer" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="3" unique_id=600949784]
 autoplay = &"aiguille-grandeAction"
 
 [node name="Cheminée" parent="." unique_id=154047686 instance=ExtResource("16_uvcnl")]
@@ -462,7 +466,7 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 3.56
 [node name="Boss" parent="." unique_id=1155427576 instance=ExtResource("16_md046")]
 transform = Transform3D(-2.1175168, 0, -1.3289553, 0, 2.5, 0, 1.3289553, 0, -2.1175168, 1.7889342, 0, 1.8667135)
 
-[node name="Skeleton3D" parent="Boss/ourson-04/nounours" parent_id_path=PackedInt32Array(1155427576, 1116148772, 191478453) index="0" unique_id=1777620287]
+[node name="Skeleton3D" parent="Boss/ourson-04/nounours" parent_id_path=PackedInt32Array(1155427576, 1116148772, 1904169374) index="0" unique_id=1980872816]
 bones/2/rotation = Quaternion(-0.07177631, -0.074745424, -0.7217702, 0.6843311)
 bones/3/rotation = Quaternion(-0.07027228, 0.029948454, -0.4268329, 0.90109855)
 bones/4/rotation = Quaternion(0.16605166, -0.004988215, -0.01523812, 0.9859867)
@@ -473,15 +477,22 @@ bones/7/rotation = Quaternion(-0.07027231, -0.029948456, 0.426833, 0.9010986)
 bones/8/rotation = Quaternion(0.16605169, 0.004988199, 0.015238115, 0.9859867)
 bones/11/rotation = Quaternion(0.090413935, -1.965047e-09, -2.5622617e-09, 0.99590427)
 
-[node name="AnimationPlayer" parent="Boss/ourson-04" parent_id_path=PackedInt32Array(1155427576, 1116148772) index="1" unique_id=993637099]
+[node name="AnimationPlayer" parent="Boss/ourson-04" parent_id_path=PackedInt32Array(1155427576, 1116148772) index="1" unique_id=1483537584]
 autoplay = &"nounours_marche"
 
 [node name="Poney" parent="." unique_id=1525836086 instance=ExtResource("16_6ag6h")]
-transform = Transform3D(-1.261989, -0.05823443, -0.80869824, 0.031877577, 1.4914054, -0.15714183, 0.81016535, -0.1493937, -1.2535206, 3.4107802, 0, 1.0614346)
+transform = Transform3D(-1.2619889, -0.05823444, -0.8086982, 0.031877577, 1.4914056, -0.15714182, 0.8101653, -0.14939372, -1.2535205, 3.4107802, 0, 1.0614346)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Poney" unique_id=1313492371]
+[node name="Area_poney" parent="Poney" index="0" unique_id=657391173]
+collision_mask = 27
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="Poney" unique_id=1313492371]
 libraries/ = SubResource("AnimationLibrary_6ag6h")
 autoplay = &"poney_deplacement"
+
+[connection signal="body_entered" from="Jouet-humain/Area_bonhomme" to="Player" method="_on_area_bonhomme_body_entered"]
+[connection signal="body_entered" from="Mr_patate/Area_patate" to="Player" method="_on_area_patate_body_entered"]
+[connection signal="body_entered" from="Poney/Area_poney" to="Player" method="_on_area_poney_body_entered"]
 
 [editable path="Jouet-humain"]
 [editable path="Jouet-humain/jouet_humain_04"]
@@ -489,9 +500,12 @@ autoplay = &"poney_deplacement"
 [editable path="Fenetre/fenetre-bas-colonly2"]
 [editable path="Fenetre/fenetre-bas2"]
 [editable path="Fenetre/fenetre-colonly2"]
+[editable path="Mr_patate"]
 [editable path="Player"]
 [editable path="Player/PereNOEL8"]
 [editable path="Horloge"]
 [editable path="Horloge/horloge2"]
 [editable path="Boss"]
 [editable path="Boss/ourson-04"]
+[editable path="Poney"]
+[editable path="Poney/poney-07b"]

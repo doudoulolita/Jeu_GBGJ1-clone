@@ -4,11 +4,14 @@ extends CharacterBody3D
 
 @onready var anim: AnimationPlayer = $PereNOEL8/AnimationPlayer
 
+var score = 0
+
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	score = 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -43,3 +46,26 @@ func _physics_process(delta: float) -> void:
 		anim.pause()
 
 	move_and_slide()   
+
+
+
+
+func _on_area_poney_body_entered(body: Node3D) -> void:
+	if(body.name=="Player"):
+		print("poney touché")
+		score = 1
+		print(score)
+
+
+func _on_area_bonhomme_body_entered(body: Node3D) -> void:
+	if(body.name=="Player"):
+		print("bonhomme touché")
+		score = 2
+		print(score)
+
+
+func _on_area_patate_body_entered(body: Node3D) -> void:
+	if(body.name=="Player"):
+		print("mr patate touché")
+		score = 3
+		print(score)

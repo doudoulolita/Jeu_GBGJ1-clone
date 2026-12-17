@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://k58ej8q2uyp4"]
 
+[ext_resource type="Script" uid="uid://dkr3fmdsvnb65" path="res://Scripts/jouet_humain.gd" id="1_0jedr"]
 [ext_resource type="PackedScene" uid="uid://5dcjjbj3tig2" path="res://Modeles/Jouets/jouet_humain_04.glb" id="1_63ggd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pe210"]
@@ -9,6 +10,13 @@ height = 0.32440186
 [node name="Jouet-humain" type="CharacterBody3D" unique_id=1504966411]
 collision_layer = 8
 collision_mask = 23
+script = ExtResource("1_0jedr")
+
+[node name="Area_bonhomme" type="Area3D" parent="." unique_id=787066819]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_bonhomme" unique_id=1191041244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15505981, 0)
+shape = SubResource("CapsuleShape3D_pe210")
 
 [node name="jouet_humain_04" parent="." unique_id=904455718 instance=ExtResource("1_63ggd")]
 

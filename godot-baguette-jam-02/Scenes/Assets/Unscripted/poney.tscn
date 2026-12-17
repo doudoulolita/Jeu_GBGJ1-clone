@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dt5an0p2brsxg"]
 
 [ext_resource type="PackedScene" uid="uid://cfge8skwcoo72" path="res://Modeles/Jouets/poney-07b.glb" id="1_1bt4t"]
+[ext_resource type="Script" uid="uid://cnp0ricxra0od" path="res://Scripts/poney.gd" id="1_4klex"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pe210"]
 size = Vector3(0.168396, 0.24752808, 0.29638672)
@@ -8,6 +9,15 @@ size = Vector3(0.168396, 0.24752808, 0.29638672)
 [node name="Poney" type="CharacterBody3D" unique_id=1525836086]
 collision_layer = 4
 collision_mask = 27
+script = ExtResource("1_4klex")
+
+[node name="Area_poney" type="Area3D" parent="." unique_id=657391173]
+collision_layer = 4
+collision_mask = 59
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_poney" unique_id=695786844]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030260086, 0.124679565, -0.022486687)
+shape = SubResource("BoxShape3D_pe210")
 
 [node name="poney-07b" parent="." unique_id=647387191 instance=ExtResource("1_1bt4t")]
 
