@@ -3,6 +3,16 @@
 [ext_resource type="Script" uid="uid://bsbjnurpmnh8t" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="PackedScene" uid="uid://u10xfacv2o2t" path="res://Modeles/PereNOEL8.glb" id="2_03dsh"]
 [ext_resource type="PackedScene" uid="uid://c07ofd1h522a4" path="res://Modeles/SUCRE_D_ORGE.glb" id="3_03dsh"]
+[ext_resource type="Animation" uid="uid://d1la5xrdmdxpm" path="res://Animations/pere_noel_marche.anim" id="3_ynfra"]
+[ext_resource type="Animation" uid="uid://caaq5t2pijm1x" path="res://Animations/pere_noel_leve_bras.anim" id="4_0xmd8"]
+[ext_resource type="Animation" uid="uid://bc1vak4y5dvao" path="res://Animations/pere_noel_se_baisse.anim" id="5_ygm0i"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kjqav"]
+_data = {
+&"rig_pere_noelAction": ExtResource("3_ynfra"),
+&"rig_pere_noelAction_001": ExtResource("4_0xmd8"),
+&"rig_pere_noel_baisse": ExtResource("5_ygm0i")
+}
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tqvmy"]
 radius = 0.6308594
@@ -187,6 +197,9 @@ bones/220/scale = Vector3(0.99999994, 22.862791, 0.9999999)
 bones/221/position = Vector3(-0.41361725, 0.109002374, 0.89321285)
 bones/221/rotation = Quaternion(-0.2713527, 0.8855219, 0.11440816, 0.3593461)
 bones/221/scale = Vector3(1.0000001, 18.95629, 1.0000001)
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="PereNOEL8" unique_id=634344501]
+libraries/ = SubResource("AnimationLibrary_kjqav")
 
 [node name="SUCRE_D_ORGE" parent="PereNOEL8" unique_id=461152174 instance=ExtResource("3_03dsh")]
 transform = Transform3D(0.78170794, -0.61073756, 1.6671926, -1.6048237, 0.5363353, 0.9489383, -0.75965285, -1.7615179, -0.28910756, -0.44041744, 0.6183277, 0.019560726)
