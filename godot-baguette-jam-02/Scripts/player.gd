@@ -2,6 +2,8 @@ extends CharacterBody3D
 
 @export var mouse_sensitivity := 0.002
 
+@onready var count = get_parent().get_node("Television/Label3D") as Label3D
+
 @onready var anim: AnimationPlayer = $PereNOEL8/AnimationPlayer
 
 var score = 0
@@ -54,6 +56,7 @@ func _on_area_poney_body_entered(body: Node3D) -> void:
 	if(body.name=="Player"):
 		print("poney touché")
 		score = 1
+		count.text += "\n1 poney"
 		print(score)
 
 
@@ -61,6 +64,7 @@ func _on_area_bonhomme_body_entered(body: Node3D) -> void:
 	if(body.name=="Player"):
 		print("bonhomme touché")
 		score = 2
+		count.text += "\n1 bonhomme"
 		print(score)
 
 
@@ -68,4 +72,5 @@ func _on_area_patate_body_entered(body: Node3D) -> void:
 	if(body.name=="Player"):
 		print("mr patate touché")
 		score = 3
+		count.text += "\n1 mr Patate"
 		print(score)

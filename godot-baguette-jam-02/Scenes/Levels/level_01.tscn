@@ -496,6 +496,9 @@ autoplay = &"poney_deplacement"
 
 [editable path="Jouet-humain"]
 [editable path="Jouet-humain/jouet_humain_04"]
+[editable path="Television"]
+[editable path="Television/television2"]
+[editable path="Television/television-colonly2"]
 [editable path="Fenetre"]
 [editable path="Fenetre/fenetre-bas-colonly2"]
 [editable path="Fenetre/fenetre-bas2"]
