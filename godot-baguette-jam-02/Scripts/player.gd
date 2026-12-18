@@ -15,6 +15,7 @@ const JUMP_VELOCITY = 4.5
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	score = 0
+	count.text = "touche P pour figer"
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -65,7 +66,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _on_area_poney_body_entered(body: Node3D) -> void:
-	if(body.name=="Player"):
+	if(body.name=="Player" and Input.is_action_pressed("Attack")):
+		print("P")
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")	
 		anim.pause()
@@ -76,7 +78,7 @@ func _on_area_poney_body_entered(body: Node3D) -> void:
 
 
 func _on_area_bonhomme_body_entered(body: Node3D) -> void:
-	if(body.name=="Player"):
+	if(body.name=="Player" and Input.is_action_pressed("Attack")):
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")	
 		anim.pause()
@@ -87,7 +89,7 @@ func _on_area_bonhomme_body_entered(body: Node3D) -> void:
 
 
 func _on_area_patate_body_entered(body: Node3D) -> void:
-	if(body.name=="Player"):
+	if(body.name=="Player" and Input.is_action_pressed("Attack")):
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")	
 		anim.pause()
