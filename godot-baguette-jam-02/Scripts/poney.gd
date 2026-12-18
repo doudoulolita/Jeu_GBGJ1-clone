@@ -12,7 +12,6 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:	
 	if(player.score==0):
-		print("script poney")
 		print(player.score)
 		anim_poney.play("poney_deplacement")
 	else:

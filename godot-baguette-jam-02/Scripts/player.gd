@@ -34,22 +34,35 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
+		velocity.y = JUMP_VELOCITY	
+
 
 	var input_dir := Input.get_vector("Left", "Right", "Up", "Down")
+		
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
+				
+		if Input.is_action_just_pressed("Left"):
+			$PereNOEL8.rotation.y = deg_to_rad(-90)
+		if Input.is_action_just_pressed("Right"):
+			$PereNOEL8.rotation.y = deg_to_rad(90)
+		if Input.is_action_just_pressed("Up"):
+			$PereNOEL8.rotation.y = deg_to_rad(0)
+		if Input.is_action_just_pressed("Down"):
+			$PereNOEL8.rotation.y = deg_to_rad(180)
+
 		anim.play("rig_pere_noelAction", 1)
+			
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		anim.pause()
 
+
+		
 	move_and_slide()   
-
-
 
 
 func _on_area_poney_body_entered(body: Node3D) -> void:

@@ -15,7 +15,7 @@ script = ExtResource("1_cvnsp")
 
 [node name="PereNOEL8" parent="." unique_id=744626660 instance=ExtResource("2_03dsh")]
 
-[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 1738787642) index="0" unique_id=2113098574]
+[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 722288981) index="0" unique_id=1268874687]
 bones/0/position = Vector3(0.16206102, 0.06851007, -0.10322312)
 bones/1/position = Vector3(0, -0.0027684793, 0.06367509)
 bones/8/rotation = Quaternion(0.98357296, 0.00017059469, -0.00092955, -0.18050918)
