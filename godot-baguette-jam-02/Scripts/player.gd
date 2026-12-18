@@ -49,9 +49,9 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("Right"):
 			$PereNOEL8.rotation.y = deg_to_rad(90)
 		if Input.is_action_just_pressed("Up"):
-			$PereNOEL8.rotation.y = deg_to_rad(0)
-		if Input.is_action_just_pressed("Down"):
 			$PereNOEL8.rotation.y = deg_to_rad(180)
+		if Input.is_action_just_pressed("Down"):
+			$PereNOEL8.rotation.y = deg_to_rad(0)
 
 		anim.play("rig_pere_noelAction", 1)
 			
