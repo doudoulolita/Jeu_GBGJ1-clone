@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://cnp0ricxra0od" path="res://Scripts/poney.gd" id="1_4klex"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pe210"]
-size = Vector3(0.168396, 0.24752808, 0.29638672)
+size = Vector3(0.168396, 0.35435486, 0.29638672)
 
 [node name="Poney" type="CharacterBody3D" unique_id=1525836086]
 collision_layer = 4
@@ -21,7 +21,7 @@ shape = SubResource("BoxShape3D_pe210")
 
 [node name="poney-07b" parent="." unique_id=647387191 instance=ExtResource("1_1bt4t")]
 
-[node name="Skeleton3D" parent="poney-07b/rig" parent_id_path=PackedInt32Array(647387191, 818952664) index="0" unique_id=1701285128]
+[node name="Skeleton3D" parent="poney-07b/rig" parent_id_path=PackedInt32Array(647387191, 666661584) index="0" unique_id=947576178]
 bones/1/position = Vector3(0, -0.050394975, 0)
 bones/1/rotation = Quaternion(0.031550765, 7.005677e-18, 0, 0.9995022)
 bones/2/rotation = Quaternion(0.9887685, 0.001039568, -0.0068850694, -0.14929295)
@@ -242,11 +242,11 @@ bones/282/position = Vector3(-0.029700601, 0.054557066, 0.06676531)
 bones/282/rotation = Quaternion(0.9753018, -0.05389479, 0.07161494, -0.20187403)
 bones/282/scale = Vector3(1.0000001, 23.436739, 1)
 
-[node name="AnimationPlayer" parent="poney-07b" index="1" unique_id=582634596]
+[node name="AnimationPlayer" parent="poney-07b" index="1" unique_id=213810880]
 autoplay = &"poney_marche"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1341427696]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030260086, 0.124679565, -0.022486687)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0030260086, 0.17686921, -0.022486687)
 shape = SubResource("BoxShape3D_pe210")
 
 [editable path="poney-07b"]

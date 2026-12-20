@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://djkc0mgbpr5g7"]
+
+[ext_resource type="Script" uid="uid://c7ykqrpfgvokd" path="res://Scripts/main_menu.gd" id="1_n6o43"]
+[ext_resource type="Script" uid="uid://ded53euk6fqci" path="res://Scenes/Menus/controls_part.gd" id="2_dlmu3"]
+
+[node name="MainMenu" type="Control" unique_id=1319070378]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n6o43")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=737296487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StartPart" type="Control" parent="CenterContainer" unique_id=430174742]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/StartPart" unique_id=1417335986]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer/StartPart/VBoxContainer" unique_id=1681921623]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/StartPart/VBoxContainer" unique_id=1792333606]
+layout_mode = 2
+text = "Play"
+
+[node name="OptionButton" type="Button" parent="CenterContainer/StartPart/VBoxContainer" unique_id=2135678822]
+layout_mode = 2
+text = "Option"
+
+[node name="QuitButton" type="Button" parent="CenterContainer/StartPart/VBoxContainer" unique_id=1020632357]
+layout_mode = 2
+text = "Quit"
+
+[node name="AfterOptionPart" type="Control" parent="CenterContainer" unique_id=1342879705]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/AfterOptionPart" unique_id=760518910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ControlsButton" type="Button" parent="CenterContainer/AfterOptionPart/VBoxContainer" unique_id=259242697]
+layout_mode = 2
+text = "Controls"
+
+[node name="CreditsButton" type="Button" parent="CenterContainer/AfterOptionPart/VBoxContainer" unique_id=1325564929]
+layout_mode = 2
+text = "Credits"
+
+[node name="ReturnButton" type="Button" parent="CenterContainer/AfterOptionPart/VBoxContainer" unique_id=135068181]
+layout_mode = 2
+text = "Return"
+
+[node name="BeforeQuitPart" type="Control" parent="CenterContainer" unique_id=1970446389]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/BeforeQuitPart" unique_id=424736467]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer/BeforeQuitPart/VBoxContainer" unique_id=1516656414]
+layout_mode = 2
+text = "Do you wanna quit"
+
+[node name="FinalQuitButton" type="Button" parent="CenterContainer/BeforeQuitPart/VBoxContainer" unique_id=1290011529]
+layout_mode = 2
+text = "Quit"
+
+[node name="ReturnButton" type="Button" parent="CenterContainer/BeforeQuitPart/VBoxContainer" unique_id=468927893]
+layout_mode = 2
+text = "Return"
+
+[node name="Loading" type="Control" parent="CenterContainer" unique_id=2079293741]
+layout_mode = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CenterContainer/Loading" unique_id=124273742]
+layout_mode = 0
+offset_right = 4.0
+offset_bottom = 27.0
+
+[node name="ControlsPart" type="Control" parent="CenterContainer" unique_id=1941170974]
+layout_mode = 2
+script = ExtResource("2_dlmu3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/ControlsPart" unique_id=2001398573]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -117.5
+offset_top = -81.5
+offset_right = 117.5
+offset_bottom = 81.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CenterContainer/ControlsPart/VBoxContainer" unique_id=1935576811]
+layout_mode = 2
+text = "Contrôles"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/ControlsPart/VBoxContainer" unique_id=1227210193]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/ControlsPart/VBoxContainer/HBoxContainer" unique_id=1429976192]
+layout_mode = 2
+text = "Déplacement : ZQSD"
+
+[node name="Button" type="Button" parent="CenterContainer/ControlsPart/VBoxContainer/HBoxContainer" unique_id=793773305]
+layout_mode = 2
+text = "Changer"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="CenterContainer/ControlsPart/VBoxContainer" unique_id=708721831]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/ControlsPart/VBoxContainer/HBoxContainer2" unique_id=1652175845]
+layout_mode = 2
+text = "Saut : Espace"
+
+[node name="Button" type="Button" parent="CenterContainer/ControlsPart/VBoxContainer/HBoxContainer2" unique_id=1728135629]
+layout_mode = 2
+text = "Changer"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="CenterContainer/ControlsPart/VBoxContainer" unique_id=115862904]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CenterContainer/ControlsPart/VBoxContainer/HBoxContainer3" unique_id=436094695]
+layout_mode = 2
+text = "Attaque : Souris"
+
+[node name="Button" type="Button" parent="CenterContainer/ControlsPart/VBoxContainer/HBoxContainer3" unique_id=462708762]
+layout_mode = 2
+text = "Changer"
+
+[node name="ReturnButton" type="Button" parent="CenterContainer/ControlsPart/VBoxContainer" unique_id=321572172]
+layout_mode = 2
+text = "Return"
+
+[connection signal="pressed" from="CenterContainer/StartPart/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="CenterContainer/StartPart/VBoxContainer/OptionButton" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="CenterContainer/StartPart/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="CenterContainer/AfterOptionPart/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="CenterContainer/BeforeQuitPart/VBoxContainer/FinalQuitButton" to="." method="_on_final_quit_button_pressed"]
+[connection signal="pressed" from="CenterContainer/BeforeQuitPart/VBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]

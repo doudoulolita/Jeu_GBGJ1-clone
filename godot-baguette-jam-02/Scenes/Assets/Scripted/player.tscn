@@ -24,8 +24,12 @@ collision_mask = 61
 script = ExtResource("1_cvnsp")
 
 [node name="PereNOEL8" parent="." unique_id=744626660 instance=ExtResource("2_03dsh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 722288981) index="0" unique_id=1268874687]
+[node name="Camera3D" type="Camera3D" parent="PereNOEL8" unique_id=1446358081]
+transform = Transform3D(-1, 4.911306e-09, 8.728471e-08, 0, 0.9984207, -0.056178793, -8.742277e-08, -0.056178793, -0.9984207, 2.1855695e-07, 1.5332999, -2.5)
+
+[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 1289025836) index="0" unique_id=1025653912]
 bones/0/position = Vector3(0.16206102, 0.06851007, -0.10322312)
 bones/1/position = Vector3(0, -0.0027684793, 0.06367509)
 bones/8/rotation = Quaternion(0.98357296, 0.00017059469, -0.00092955, -0.18050918)
@@ -205,10 +209,7 @@ libraries/ = SubResource("AnimationLibrary_kjqav")
 transform = Transform3D(0.78170794, -0.61073756, 1.6671926, -1.6048237, 0.5363353, 0.9489383, -0.75965285, -1.7615179, -0.28910756, -0.44041744, 0.6183277, 0.019560726)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1767093457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8066101, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8002597, 0)
 shape = SubResource("CapsuleShape3D_tqvmy")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1446358081]
-transform = Transform3D(1, 0, 0, 0, 0.9077775, 0.4194521, 0, -0.4194521, 0.9077775, 0, 1.8909464, 2.5)
 
 [editable path="PereNOEL8"]

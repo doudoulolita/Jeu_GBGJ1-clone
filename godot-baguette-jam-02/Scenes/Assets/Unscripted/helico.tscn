@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cq2kab3ggd3g3"]
+
+[ext_resource type="Script" uid="uid://dwjlbvh6nmbi7" path="res://Scripts/helico.gd" id="1_7b3pi"]
+[ext_resource type="PackedScene" uid="uid://cjcqvi2yt2o4j" path="res://Modeles/Jouets/helico_03.glb" id="1_j332d"]
+[ext_resource type="Animation" uid="uid://dikifu2hxpeo2" path="res://Animations/helico_ailes_tournent.anim" id="3_h5hmm"]
+[ext_resource type="Animation" uid="uid://ce6ovfilmoh36" path="res://Animations/helico_rotor_tourne.anim" id="4_nobr2"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pe210"]
+height = 2.553955
+radius = 0.35
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fu7wi"]
+_data = {
+&"ailes_tournent": ExtResource("3_h5hmm"),
+&"rotor_queue_tourne": ExtResource("4_nobr2")
+}
+
+[node name="Helico" type="CharacterBody3D" unique_id=705693244]
+script = ExtResource("1_7b3pi")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=487584634]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D" unique_id=1044945303]
+transform = Transform3D(1, 0, 0, 0, 0.019258218, -0.99981457, 0, 0.99981457, 0.019258218, 0.028989077, 0.3030089, -1.2683697)
+shape = SubResource("CylinderShape3D_pe210")
+
+[node name="helico_03" parent="." unique_id=1720056876 instance=ExtResource("1_j332d")]
+
+[node name="ailes" parent="helico_03/habitacle" parent_id_path=PackedInt32Array(1720056876, 1364508672) index="0" unique_id=1127924746]
+transform = Transform3D(-0.019491078, 0, 0.99981004, 0, 1, 0, -0.99981004, 0, -0.019491078, 0.039935213, 0.33508047, -0.003479302)
+
+[node name="AnimationPlayer" parent="helico_03" index="1" unique_id=1287598692]
+autoplay = &"ailes_tournent"
+
+[node name="AnimationPlayer_R" type="AnimationPlayer" parent="helico_03" unique_id=659381398]
+libraries/ = SubResource("AnimationLibrary_fu7wi")
+autoplay = &"ailes_tournent"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=848765691]
+transform = Transform3D(1, 0, 0, 0, 0.019258218, -0.99981457, 0, 0.99981457, 0.019258218, 0.028989077, 0.3030089, -1.2683697)
+shape = SubResource("CylinderShape3D_pe210")
+
+[editable path="helico_03"]
