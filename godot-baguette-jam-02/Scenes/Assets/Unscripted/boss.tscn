@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://weov5b3gascv"]
 
-[ext_resource type="PackedScene" uid="uid://dspqwb8osquld" path="res://Modeles/ourson-04.glb" id="1_d56o2"]
+[ext_resource type="PackedScene" uid="uid://cmcnpyhh0mua5" path="res://Modeles/ourson-06.glb" id="1_d56o2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pe210"]
 radius = 0.16748047
@@ -10,7 +10,7 @@ height = 0.5319824
 collision_layer = 16
 collision_mask = 15
 
-[node name="ourson-04" parent="." unique_id=1116148772 instance=ExtResource("1_d56o2")]
+[node name="ourson-06" parent="." unique_id=1990383642 instance=ExtResource("1_d56o2")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=227268201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24694824, 0)

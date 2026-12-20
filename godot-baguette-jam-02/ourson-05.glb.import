@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://bs1bmaf5f6aqy"
-path="res://.godot/imported/MR_PATATE.glb-ab276287cb8add8dab47bc0e32ba0223.scn"
+uid="uid://bxmuwl1afvtta"
+path="res://.godot/imported/ourson-05.glb-22d4bb0e8db2ae0d912feb214c553c27.scn"
 
 [deps]
 
-source_file="res://Modeles/Jouets/MR_PATATE.glb"
-dest_files=["res://.godot/imported/MR_PATATE.glb-ab276287cb8add8dab47bc0e32ba0223.scn"]
+source_file="res://ourson-05.glb"
+dest_files=["res://.godot/imported/ourson-05.glb-22d4bb0e8db2ae0d912feb214c553c27.scn"]
 
 [params]
 
