@@ -26,7 +26,7 @@ script = ExtResource("1_cvnsp")
 [node name="PereNOEL8" parent="." unique_id=744626660 instance=ExtResource("2_03dsh")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 1289025836) index="0" unique_id=1025653912]
+[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 1812734527) index="0" unique_id=1306259341]
 bones/0/position = Vector3(0.16206102, 0.06851007, -0.10322312)
 bones/1/position = Vector3(0, -0.0027684793, 0.06367509)
 bones/8/rotation = Quaternion(0.98357296, 0.00017059469, -0.00092955, -0.18050918)
@@ -210,6 +210,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8002597, 0)
 shape = SubResource("CapsuleShape3D_tqvmy")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1446358081]
-transform = Transform3D(1, 0, 0, 0, 0.9077775, 0.41945207, 0, -0.41945207, 0.9077775, 0, 1.891, 2.5)
+transform = Transform3D(1, 0, 0, 0, 0.9817092, 0.1903868, 0, -0.1903868, 0.9817092, 0, 1.6650379, 2.0596638)
 
 [editable path="PereNOEL8"]

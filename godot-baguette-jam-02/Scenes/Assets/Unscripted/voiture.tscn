@@ -32,7 +32,7 @@ transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -
 transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -0.004338864, -0.072466135, 0.2659564)
 
 [node name="AnimationPlayer" parent="Voiture_03" index="1" unique_id=1167590490]
-autoplay = &"roues_avant_tournent"
+autoplay = &"roues_arrieres_tournent"
 
 [node name="AnimationPlayerAR" type="AnimationPlayer" parent="Voiture_03" unique_id=387967386]
 libraries/ = SubResource("AnimationLibrary_6ed3k")

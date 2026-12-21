@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "ailes_tournent": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/helico_ailes_tournent.anim",
+"save_to_file/fallback_path": "res://Animations/ailes_tournent.anim",
 "save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://cywnpa6bf4t25",
+"save_to_file/path": "uid://b6nq0dmmcbwv7",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
@@ -2099,9 +2099,9 @@ _subresources={
 },
 "rotor_queue_tourne": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/helico_rotor_tourne.anim",
+"save_to_file/fallback_path": "res://Animations/rotor_tourne.anim",
 "save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://3h8mr7oy4x15",
+"save_to_file/path": "uid://n5wiho8ylvb3",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

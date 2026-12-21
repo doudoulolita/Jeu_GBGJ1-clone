@@ -45,72 +45,61 @@ func _physics_process(delta: float) -> void:
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	if not direction == Vector3(0, 0, 0):
 		velocity.x = direction.x * SPEED
-		velocity.z = direction.z * SPEED
-		global_position.y = 0
+		velocity.z = direction.z * SPEED		
 
 		if anim.current_animation != &"rig_pere_noelAction":
 			anim.play("rig_pere_noelAction")
 		Player.rotation.y = deg_to_rad(180.0)
+		
 		if(Input.is_action_pressed("Right")):
 			Player.rotation.y = deg_to_rad(90)
 		if(Input.is_action_pressed("Left")):
 			Player.rotation.y = deg_to_rad(-90)
+		if(Input.is_action_pressed("Down")):
+			Player.rotation.y = deg_to_rad(0)			
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-		global_position.y = 0
-
 		anim.stop()
+		
 	move_and_slide()
-
-
 
 func _on_area_poney_body_entered(body: Node3D) -> void:
 	if(body.name=="Player" and Input.is_action_pressed("Attack")):
-		print("P")
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")
 		anim.pause()
-		print("poney touché")
 		score = 1
-		count.text += "\n1 poney"
-
-
+		count.text += "\n1 poney\n" + str(score)
+		
 func _on_area_bonhomme_body_entered(body: Node3D) -> void:
 	if(body.name=="Player" and Input.is_action_pressed("Attack")):
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")
 		anim.pause()
-		print("bonhomme touché")
 		score = 2
-		count.text += "\n1 bonhomme"
-
+		count.text += "\n1 bonhomme\n" + str(score)
 
 func _on_area_patate_body_entered(body: Node3D) -> void:
 	if(body.name=="Player" and Input.is_action_pressed("Attack")):
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")
 		anim.pause()
-		print("mr patate touché")
 		score = 3
-		count.text += "\n1 mr Patate"
-
+		count.text += "\n1 mr Patate\n" + str(score)
 
 func _on_area_voiture_body_entered(body: Node3D) -> void:
 	if(body.name=="Player" and Input.is_action_pressed("Attack")):
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")
 		anim.pause()
-		print("voiture touchée")
 		score = 4
-		count.text += "\n1 voiture"
-
+		count.text += "\n1 voiture\n" + str(score)
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if(body.name=="Player" and Input.is_action_pressed("Attack")):
 		$PereNOEL8.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")
 		anim.pause()
-		print("hélico touché touchée")
 		score = 5
-		count.text += "\n1 hélico"
+		count.text += "\n1 hélico\n" + str(score)

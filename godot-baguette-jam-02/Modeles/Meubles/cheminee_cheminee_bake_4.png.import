@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2hw4i2rgicmt"
 path.s3tc="res://.godot/imported/cheminee_cheminee_bake_4.png-63d9f58ae5ef0cc05399efa0a1f58964.s3tc.ctex"
+path.etc2="res://.godot/imported/cheminee_cheminee_bake_4.png-63d9f58ae5ef0cc05399efa0a1f58964.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Modeles/Meubles/cheminee_cheminee_bake_4.png"
-dest_files=["res://.godot/imported/cheminee_cheminee_bake_4.png-63d9f58ae5ef0cc05399efa0a1f58964.s3tc.ctex"]
+dest_files=["res://.godot/imported/cheminee_cheminee_bake_4.png-63d9f58ae5ef0cc05399efa0a1f58964.s3tc.ctex", "res://.godot/imported/cheminee_cheminee_bake_4.png-63d9f58ae5ef0cc05399efa0a1f58964.etc2.ctex"]
 
 [params]
 
