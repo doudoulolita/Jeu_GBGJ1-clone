@@ -9,8 +9,8 @@
 
 [node name="etagere-colonly2" parent="." unique_id=1639185540 instance=ExtResource("2_2yuyn")]
 
-[node name="etagere" parent="etagere-colonly2" index="0" unique_id=1331075297]
-collision_mask = 62
+[node name="etagere" parent="etagere-colonly2" index="0" unique_id=1187738081]
+collision_mask = 254
 
 [editable path="etagere2"]
 [editable path="etagere-colonly2"]

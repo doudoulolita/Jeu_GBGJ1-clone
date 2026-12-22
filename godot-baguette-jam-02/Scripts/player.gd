@@ -14,6 +14,7 @@ var score = 0
 const SPEED = 5.0
 const JUMP_VELOCITY = 4.5
 
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	score = 0
@@ -33,7 +34,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 
 func _physics_process(delta: float) -> void:
-	global_position.y = 0
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
@@ -49,6 +49,7 @@ func _physics_process(delta: float) -> void:
 
 		if anim.current_animation != &"rig_pere_noelAction":
 			anim.play("rig_pere_noelAction")
+		
 		Player.rotation.y = deg_to_rad(180.0)
 		
 		if(Input.is_action_pressed("Right")):

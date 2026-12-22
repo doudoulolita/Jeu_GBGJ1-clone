@@ -6,7 +6,7 @@
 [ext_resource type="Animation" uid="uid://puyrusu5tpfm" path="res://Animations/roues_avant_tournent.anim" id="3_qc76s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pe210"]
-size = Vector3(0.31677246, 0.47644806, 0.8944702)
+size = Vector3(0.31677246, 0.38561296, 0.8944702)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6ed3k"]
 _data = {
@@ -15,23 +15,27 @@ _data = {
 }
 
 [node name="Voiture" type="CharacterBody3D" unique_id=583467997]
+collision_layer = 64
+collision_mask = 191
 script = ExtResource("1_qc76s")
 
 [node name="Area_voiture" type="Area3D" parent="." unique_id=1340600609]
+collision_layer = 64
+collision_mask = 191
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_voiture" unique_id=1711809563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008117676, 0.10128784, -0.35961914)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008117676, 0.18364954, -0.35961914)
 shape = SubResource("BoxShape3D_pe210")
 
 [node name="Voiture_03" parent="." unique_id=1560113986 instance=ExtResource("1_wkim8")]
 
-[node name="roues_arrieres" parent="Voiture_03/habitacle_voiture" parent_id_path=PackedInt32Array(1560113986, 507837085) index="0" unique_id=1872444601]
+[node name="roues_arrieres" parent="Voiture_03/habitacle_voiture" parent_id_path=PackedInt32Array(1560113986, 447765856) index="0" unique_id=515771172]
 transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -0.004338864, -0.072466135, -0.14500302)
 
-[node name="roues_avant" parent="Voiture_03/habitacle_voiture" parent_id_path=PackedInt32Array(1560113986, 507837085) index="1" unique_id=1334085948]
+[node name="roues_avant" parent="Voiture_03/habitacle_voiture" parent_id_path=PackedInt32Array(1560113986, 447765856) index="1" unique_id=1202341700]
 transform = Transform3D(-4.371139e-08, 1, 4.371139e-08, 0, -4.371139e-08, 1, 1, 4.371139e-08, 1.9106855e-15, -0.004338864, -0.072466135, 0.2659564)
 
-[node name="AnimationPlayer" parent="Voiture_03" index="1" unique_id=1167590490]
+[node name="AnimationPlayer" parent="Voiture_03" index="1" unique_id=1926019031]
 autoplay = &"roues_arrieres_tournent"
 
 [node name="AnimationPlayerAR" type="AnimationPlayer" parent="Voiture_03" unique_id=387967386]
@@ -39,7 +43,7 @@ libraries/ = SubResource("AnimationLibrary_6ed3k")
 autoplay = &"roues_arrieres_tournent"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1561561050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008117676, 0.23266983, -0.35653687)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.008117676, 0.19572568, -0.35653687)
 shape = SubResource("BoxShape3D_pe210")
 
 [editable path="Voiture_03"]

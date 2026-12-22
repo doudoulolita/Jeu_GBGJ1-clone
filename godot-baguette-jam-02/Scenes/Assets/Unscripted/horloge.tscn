@@ -7,9 +7,12 @@ height = 0.1499939
 radius = 0.4169922
 
 [node name="Horloge" type="CharacterBody3D" unique_id=336615070]
+collision_mask = 254
 
 [node name="horloge2" parent="." unique_id=1670924602 instance=ExtResource("1_dx10w")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1792784468]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.422, 0.016106606)
 shape = SubResource("CylinderShape3D_pe210")
+
+[editable path="horloge2"]

@@ -7,6 +7,9 @@
 [ext_resource type="Animation" uid="uid://caaq5t2pijm1x" path="res://Animations/pere_noel_leve_bras.anim" id="4_0xmd8"]
 [ext_resource type="Animation" uid="uid://bc1vak4y5dvao" path="res://Animations/pere_noel_se_baisse.anim" id="5_ygm0i"]
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_pe210"]
+radius = 0.3
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kjqav"]
 _data = {
 &"rig_pere_noelAction": ExtResource("3_ynfra"),
@@ -15,13 +18,21 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tqvmy"]
-radius = 0.6308594
-height = 1.6483765
+radius = 0.426
+height = 1.6308289
 
 [node name="Player" type="CharacterBody3D" unique_id=455204934]
 collision_layer = 2
-collision_mask = 61
+collision_mask = 253
 script = ExtResource("1_cvnsp")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1187303790]
+transform = Transform3D(1, 0, 0, 0, 0.9612617, 0.27563736, 0, -0.27563736, 0.9612617, 0, 1.5, 0)
+shape = SubResource("SphereShape3D_pe210")
+spring_length = 3.5
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1446358081]
+transform = Transform3D(1, 0, 0, 0, 0.9817092, 0.1903868, 0, -0.1903868, 0.9817092, 0, 1.6650379, 2.0596638)
 
 [node name="PereNOEL8" parent="." unique_id=744626660 instance=ExtResource("2_03dsh")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -206,10 +217,7 @@ libraries/ = SubResource("AnimationLibrary_kjqav")
 transform = Transform3D(0.78170794, -0.61073756, 1.6671926, -1.6048237, 0.5363353, 0.9489383, -0.75965285, -1.7615179, -0.28910756, -0.44041744, 0.6183277, 0.019560726)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1767093457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8002597, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8090335, 0)
 shape = SubResource("CapsuleShape3D_tqvmy")
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1446358081]
-transform = Transform3D(1, 0, 0, 0, 0.9817092, 0.1903868, 0, -0.1903868, 0.9817092, 0, 1.6650379, 2.0596638)
 
 [editable path="PereNOEL8"]

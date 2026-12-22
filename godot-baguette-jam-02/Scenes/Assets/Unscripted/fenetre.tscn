@@ -9,26 +9,27 @@
 size = Vector3(1.8110352, 1.3666992, 0.33337402)
 
 [node name="Fenetre" type="StaticBody3D" unique_id=490837997]
-collision_mask = 62
+collision_mask = 254
 
 [node name="fenetre2" parent="." unique_id=227981523 instance=ExtResource("1_hadww")]
 
 [node name="fenetre-bas-colonly2" parent="." unique_id=306954916 instance=ExtResource("4_kynlw")]
 
-[node name="fenetre-bas" parent="fenetre-bas-colonly2" index="0" unique_id=731349193]
-collision_mask = 62
+[node name="fenetre-bas" parent="fenetre-bas-colonly2" index="0" unique_id=1360423021]
+collision_mask = 254
 
 [node name="fenetre-bas2" parent="." unique_id=1670374479 instance=ExtResource("3_hadww")]
 
 [node name="fenetre-colonly2" parent="." unique_id=114613478 instance=ExtResource("2_kynlw")]
 
-[node name="fenetre" parent="fenetre-colonly2" index="0" unique_id=53167194]
-collision_mask = 62
+[node name="fenetre" parent="fenetre-colonly2" index="0" unique_id=863851646]
+collision_mask = 254
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=357546009]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.010986328, 1.8166504, 0.027526855)
 shape = SubResource("BoxShape3D_pe210")
 
+[editable path="fenetre2"]
 [editable path="fenetre-bas-colonly2"]
 [editable path="fenetre-bas2"]
 [editable path="fenetre-colonly2"]

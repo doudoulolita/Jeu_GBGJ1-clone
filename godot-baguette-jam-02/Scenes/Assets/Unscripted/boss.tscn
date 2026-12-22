@@ -7,8 +7,8 @@ radius = 0.16748047
 height = 0.5319824
 
 [node name="Boss" type="CharacterBody3D" unique_id=1155427576]
-collision_layer = 16
-collision_mask = 15
+collision_layer = 4
+collision_mask = 251
 
 [node name="ourson-06" parent="." unique_id=1990383642 instance=ExtResource("1_d56o2")]
 

@@ -9,8 +9,8 @@
 
 [node name="sapin-colonly2" parent="." unique_id=417048122 instance=ExtResource("1_ec4eg")]
 
-[node name="sapin" parent="sapin-colonly2" index="0" unique_id=844935984]
-collision_mask = 62
+[node name="sapin" parent="sapin-colonly2" index="0" unique_id=469932523]
+collision_mask = 254
 
 [editable path="sapin2"]
 [editable path="sapin-colonly2"]
