@@ -7,6 +7,7 @@ extends CharacterBody3D
 @onready var Player = $PereNOEL8
 @onready var anim: AnimationPlayer = $PereNOEL8/AnimationPlayer
 @onready var anim2: AnimationPlayer = $PereNOEL8/AnimationPlayer2
+@onready var anim_combat: AnimationPlayer = $PereNOEL8/AnimationPlayer3
 
 var score = 0
 
@@ -33,9 +34,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	if not is_on_floor():
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * _delta
 
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
@@ -104,3 +105,9 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		anim.pause()
 		score = 5
 		count.text += "\n1 hélico\n" + str(score)
+
+
+func _on_area_boss_body_entered(body: Node3D) -> void:
+	if(body.name=="Player"):
+		print("boss et pere Noel")
+		anim_combat.play("rig_pere_noelAction_001")

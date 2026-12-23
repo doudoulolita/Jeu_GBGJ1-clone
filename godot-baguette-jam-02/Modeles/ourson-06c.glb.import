@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cmcnpyhh0mua5"
-path="res://.godot/imported/ourson-06.glb-7483774d17a4c6e290a0c4a4227fad61.scn"
+uid="uid://bjgukr1qic5dh"
+path="res://.godot/imported/ourson-06c.glb-fa6c851d406a9b18ef9ae79113c4b723.scn"
 
 [deps]
 
-source_file="res://Modeles/ourson-06.glb"
-dest_files=["res://.godot/imported/ourson-06.glb-7483774d17a4c6e290a0c4a4227fad61.scn"]
+source_file="res://Modeles/ourson-06c.glb"
+dest_files=["res://.godot/imported/ourson-06c.glb-fa6c851d406a9b18ef9ae79113c4b723.scn"]
 
 [params]
 
@@ -43,9 +43,9 @@ _subresources={
 "animations": {
 "nounours_combat": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/nounours_combat.anim",
+"save_to_file/fallback_path": "res://Animations/boss_combat.anim",
 "save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://nobk4u35rlnj",
+"save_to_file/path": "uid://4iohv70smjgc",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
@@ -2099,9 +2099,9 @@ _subresources={
 },
 "nounours_leve_bras": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/nounours_leve_bras.anim",
-"save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://bdcwiangw24og",
+"save_to_file/fallback_path": "res://Animations/boss_leve_bras.anim",
+"save_to_file/keep_custom_tracks": "",
+"save_to_file/path": "uid://b3y85d5kejq4i",
 "settings/loop_mode": 0,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,
@@ -4155,9 +4155,9 @@ _subresources={
 },
 "nounours_marche": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://Animations/nounours_marche.anim",
-"save_to_file/keep_custom_tracks": true,
-"save_to_file/path": "uid://c2mwjfwvufric",
+"save_to_file/fallback_path": "res://Animations/boss_marche.anim",
+"save_to_file/keep_custom_tracks": "",
+"save_to_file/path": "uid://blapokvcj56v0",
 "settings/loop_mode": 1,
 "slice_1/end_frame": 0,
 "slice_1/loop_mode": 0,

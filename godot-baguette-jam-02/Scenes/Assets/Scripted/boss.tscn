@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://weov5b3gascv"]
+
+[ext_resource type="Script" uid="uid://dfn2s4b3372sf" path="res://Scripts/boss.gd" id="1_7p283"]
+[ext_resource type="PackedScene" uid="uid://bjgukr1qic5dh" path="res://Modeles/ourson-06c.glb" id="1_d56o2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pe210"]
+radius = 0.16748047
+height = 0.51678467
+
+[node name="Boss" type="CharacterBody3D" unique_id=1155427576]
+collision_layer = 4
+collision_mask = 251
+script = ExtResource("1_7p283")
+
+[node name="Area_boss" type="Area3D" parent="." unique_id=171344693]
+collision_layer = 4
+collision_mask = 251
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_boss" unique_id=1161873423]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25454712, 0)
+shape = SubResource("CapsuleShape3D_pe210")
+
+[node name="ourson-06c" parent="." unique_id=644590462 instance=ExtResource("1_d56o2")]
+
+[node name="Skeleton3D" parent="ourson-06c/nounours" parent_id_path=PackedInt32Array(644590462, 1148837226) index="0" unique_id=1303070627]
+bones/2/rotation = Quaternion(-0.07177631, -0.074745424, -0.7217702, 0.6843311)
+bones/3/rotation = Quaternion(-0.07037548, 0.033544652, -0.48682028, 0.8700161)
+bones/4/rotation = Quaternion(0.16605166, -0.004988204, -0.015238089, 0.9859867)
+bones/5/rotation = Quaternion(0.004795931, -0.0096399505, -0.04391016, 0.9989775)
+bones/6/position = Vector3(1.0771228e-09, 0.060559988, -1.1609773e-08)
+bones/7/rotation = Quaternion(-0.07066994, -0.034039218, 0.4862513, 0.8702912)
+bones/8/rotation = Quaternion(0.16605166, 0.0049882145, 0.01523813, 0.9859867)
+bones/11/rotation = Quaternion(0.090413935, -1.965047e-09, -2.5622617e-09, 0.99590427)
+
+[node name="Avant_Bras_L_002" parent="ourson-06c/nounours/Skeleton3D" index="0" unique_id=2003079158]
+transform = Transform3D(-0.9138877, 0.40212873, -0.055696905, -0.40415522, -0.8882558, 0.2183109, 0.03831599, 0.22202191, 0.97428864, 0.13794121, 0.23219879, 0.01218014)
+
+[node name="AnimationPlayer" parent="ourson-06c" index="1" unique_id=498536785]
+autoplay = &"nounours_marche"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=227268201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25494385, 0)
+shape = SubResource("CapsuleShape3D_pe210")
+
+[editable path="ourson-06c"]

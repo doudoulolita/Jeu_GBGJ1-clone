@@ -37,7 +37,7 @@ transform = Transform3D(1, 0, 0, 0, 0.9817092, 0.1903868, 0, -0.1903868, 0.98170
 [node name="PereNOEL8" parent="." unique_id=744626660 instance=ExtResource("2_03dsh")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 1812734527) index="0" unique_id=1306259341]
+[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 1567427898) index="0" unique_id=369605404]
 bones/0/position = Vector3(0.16206102, 0.06851007, -0.10322312)
 bones/1/position = Vector3(0, -0.0027684793, 0.06367509)
 bones/8/rotation = Quaternion(0.98357296, 0.00017059469, -0.00092955, -0.18050918)
@@ -209,6 +209,9 @@ bones/220/scale = Vector3(0.99999994, 22.862791, 0.9999999)
 bones/221/position = Vector3(-0.41361725, 0.109002374, 0.89321285)
 bones/221/rotation = Quaternion(-0.2713527, 0.8855219, 0.11440816, 0.3593461)
 bones/221/scale = Vector3(1.0000001, 18.95629, 1.0000001)
+
+[node name="pere_noel" parent="PereNOEL8/rig_pere_noel/Skeleton3D" index="0" unique_id=2137960684]
+layers = 2
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="PereNOEL8" unique_id=634344501]
 libraries/ = SubResource("AnimationLibrary_kjqav")

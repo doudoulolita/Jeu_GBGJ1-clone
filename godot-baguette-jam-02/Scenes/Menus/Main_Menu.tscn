@@ -1,7 +1,20 @@
 [gd_scene format=3 uid="uid://djkc0mgbpr5g7"]
 
 [ext_resource type="Script" uid="uid://c7ykqrpfgvokd" path="res://Scripts/main_menu.gd" id="1_n6o43"]
-[ext_resource type="Texture2D" uid="uid://dop27ajjpgyoy" path="res://images/capture_pere_noel.png" id="2_dlmu3"]
+[ext_resource type="Texture2D" uid="uid://cr4yo5tbpxj01" path="res://images/pere_noel_et_boss_profil.png" id="2_dlmu3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mr1e5"]
+lightmap_size_hint = Vector2i(14, 21)
+
+[sub_resource type="Gradient" id="Gradient_wwnlq"]
+offsets = PackedFloat32Array(0.29699248, 1)
+colors = PackedColorArray(0.17228466, 0.27021343, 0.53030896, 1, 0.5778839, 0.44956797, 0.89162, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f5ffn"]
+gradient = SubResource("Gradient_wwnlq")
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_cqewt"]
+diffuse_texture = SubResource("GradientTexture2D_f5ffn")
 
 [node name="MainMenu" type="Control" unique_id=1319070378]
 layout_mode = 3
@@ -75,10 +88,17 @@ layout_mode = 0
 offset_right = 4.0
 offset_bottom = 27.0
 
-[node name="CapturePereNoel" type="Sprite2D" parent="." unique_id=1007893817]
-position = Vector2(574, 143)
-scale = Vector2(0.33, 0.33)
+[node name="PereNoelEtBossProfil" type="Sprite2D" parent="." unique_id=1636599857]
+position = Vector2(578, 246)
+scale = Vector2(0.435, 0.435)
 texture = ExtResource("2_dlmu3")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=138809913]
+show_behind_parent = true
+position = Vector2(573.25, 559.25)
+scale = Vector2(1147.5, 1119.5)
+mesh = SubResource("BoxMesh_mr1e5")
+texture = SubResource("CanvasTexture_cqewt")
 
 [connection signal="pressed" from="CenterContainer/StartPart/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="CenterContainer/StartPart/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

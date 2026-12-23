@@ -5,7 +5,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pe210"]
 radius = 0.075683594
-height = 0.40231895
+height = 0.47460318
 
 [node name="Jouet-humain" type="CharacterBody3D" unique_id=1504966411]
 collision_layer = 16
@@ -17,11 +17,11 @@ collision_layer = 16
 collision_mask = 239
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_bonhomme" unique_id=1191041244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19894314, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21945715, 0)
 shape = SubResource("CapsuleShape3D_pe210")
 
 [node name="jouet_humain_04" parent="." unique_id=904455718 instance=ExtResource("1_63ggd")]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1884090707]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20845604, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22408414, 0)
 shape = SubResource("CapsuleShape3D_pe210")
