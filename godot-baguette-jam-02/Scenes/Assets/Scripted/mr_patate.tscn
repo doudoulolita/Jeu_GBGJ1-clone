@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bxq54wcuulk2g" path="res://Modeles/Jouets/MR_PATATE_05b.glb" id="2_y6aj6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y6aj6"]
-size = Vector3(0.34405518, 0.5900574, 0.1809082)
+size = Vector3(0.34405518, 0.66509247, 0.22515869)
 
 [node name="Mr_patate" type="CharacterBody3D" unique_id=905935729]
 collision_layer = 32
@@ -16,12 +16,12 @@ collision_layer = 32
 collision_mask = 223
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_patate" unique_id=1664469208]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0063171387, 0.29229736, 0.01965332)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0063171387, 0.29229736, 0.010925293)
 shape = SubResource("BoxShape3D_y6aj6")
 
-[node name="MR_PATATE_05b" parent="." unique_id=2092881490 instance=ExtResource("2_y6aj6")]
+[node name="MR_PATATE_05" parent="." unique_id=2092881490 instance=ExtResource("2_y6aj6")]
 
-[node name="Skeleton3D" parent="MR_PATATE_05b/Armature" parent_id_path=PackedInt32Array(2092881490, 1088441170) index="0" unique_id=1465643878]
+[node name="Skeleton3D" parent="MR_PATATE_05/Armature" parent_id_path=PackedInt32Array(2092881490, 1088441170) index="0" unique_id=1465643878]
 bones/2/rotation = Quaternion(6.805851e-08, -3.789174e-08, 0.95714426, -0.28961155)
 bones/3/rotation = Quaternion(-6.470293e-08, -3.396282e-08, 0.945938, 0.3243478)
 bones/4/position = Vector3(-7.382044e-10, 0.18210346, -0.014710928)
@@ -36,32 +36,65 @@ bones/9/position = Vector3(-0.031251032, -0.062187508, -2.3961404e-08)
 bones/9/rotation = Quaternion(6.7280176e-08, -1.9615254e-09, -0.0016984952, 0.99999857)
 bones/12/position = Vector3(3.5189878e-15, 0.19674426, 0.05884371)
 
-[node name="arm_L" parent="MR_PATATE_05b/Armature/Skeleton3D" index="0" unique_id=952386517]
+[node name="arm_L" parent="MR_PATATE_05/Armature/Skeleton3D" index="0" unique_id=952386517]
 transform = Transform3D(-0.8322502, 0.5544, 1.522314e-07, -0.5544, -0.8322502, -3.3114667e-08, 1.0833585e-07, -1.1195678e-07, 1, 0.059438236, 0.12805334, -0.00044579254)
 
-[node name="arm_R" parent="MR_PATATE_05b/Armature/Skeleton3D" index="1" unique_id=1136898300]
+[node name="mains_L" parent="MR_PATATE_05/Armature/Skeleton3D/arm_L" index="0" unique_id=1761734151]
+layers = 32
+
+[node name="arm_R" parent="MR_PATATE_05/Armature/Skeleton3D" index="1" unique_id=1136898300]
 transform = Transform3D(-0.7895969, -0.61362565, -1.4444142e-07, 0.61362565, -0.7895969, -2.2280929e-08, -1.0037836e-07, -1.06225926e-07, 1, -0.059438236, 0.12805334, -0.00044579254)
 
-[node name="Bone_002" parent="MR_PATATE_05b/Armature/Skeleton3D" index="2" unique_id=2011108735]
+[node name="mains_R" parent="MR_PATATE_05/Armature/Skeleton3D/arm_R" index="0" unique_id=222824830]
+layers = 32
+
+[node name="Bone_002" parent="MR_PATATE_05/Armature/Skeleton3D" index="2" unique_id=2011108735]
 transform = Transform3D(0.9992472, 0.038795665, -1.3336312e-07, -0.03879566, 0.9992473, 3.887347e-07, 1.4834394e-07, -3.8326817e-07, 1, -7.382044e-10, 0.24488913, -0.015156714)
 
-[node name="ear_L" parent="MR_PATATE_05b/Armature/Skeleton3D" index="4" unique_id=136535703]
+[node name="Chapeau_002" parent="MR_PATATE_05/Armature/Skeleton3D/Bone_002" index="0" unique_id=199178158]
+layers = 32
+
+[node name="bouche_001" parent="MR_PATATE_05/Armature/Skeleton3D/bouche" parent_id_path=PackedInt32Array(2092881490, 1038443781) index="0" unique_id=1326955313]
+layers = 32
+
+[node name="ear_L" parent="MR_PATATE_05/Armature/Skeleton3D" index="4" unique_id=136535703]
 transform = Transform3D(0.034462154, 0.99940604, 1.679382e-08, -0.99940604, 0.034462154, -6.295088e-07, -6.2971367e-07, 4.9103903e-09, 1, 0.06495312, 0.19361922, -0.00044578372)
 
-[node name="ear_R" parent="MR_PATATE_05b/Armature/Skeleton3D" index="5" unique_id=2083852333]
+[node name="Oreille_L" parent="MR_PATATE_05/Armature/Skeleton3D/ear_L" index="0" unique_id=594879642]
+layers = 32
+
+[node name="ear_R" parent="MR_PATATE_05/Armature/Skeleton3D" index="5" unique_id=2083852333]
 transform = Transform3D(0.034462154, -0.99940604, -1.679382e-08, 0.99940604, 0.034462154, -6.295088e-07, 6.2971367e-07, 4.9103903e-09, 1, -0.06495312, 0.19361922, -0.00044578372)
 
-[node name="foot_L" parent="MR_PATATE_05b/Armature/Skeleton3D" index="6" unique_id=1881941069]
+[node name="Oreille_R" parent="MR_PATATE_05/Armature/Skeleton3D/ear_R" index="0" unique_id=1380973231]
+layers = 32
+
+[node name="foot_L" parent="MR_PATATE_05/Armature/Skeleton3D" index="6" unique_id=1881941069]
 transform = Transform3D(0.9999942, -0.0033969856, 4.151595e-09, 0.0033969856, 0.9999942, -1.3455349e-07, -3.694495e-09, 1.3456682e-07, 1, 0.031251032, 0.0005981624, -0.00044580965)
 
-[node name="foot_R" parent="MR_PATATE_05b/Armature/Skeleton3D" index="7" unique_id=1928298939]
+[node name="chaussure_L" parent="MR_PATATE_05/Armature/Skeleton3D/foot_L" index="0" unique_id=1529833159]
+layers = 32
+
+[node name="foot_R" parent="MR_PATATE_05/Armature/Skeleton3D" index="7" unique_id=1928298939]
 transform = Transform3D(0.9999942, 0.0033969856, -4.151595e-09, -0.0033969856, 0.9999942, -1.3455349e-07, 3.694495e-09, 1.3456682e-07, 1, -0.031251032, 0.0005981624, -0.00044580965)
 
-[node name="AnimationPlayer" parent="MR_PATATE_05b" index="1" unique_id=368402621]
+[node name="chaussure_R" parent="MR_PATATE_05/Armature/Skeleton3D/foot_R" index="0" unique_id=441721492]
+layers = 32
+
+[node name="MOUSTACHE_001" parent="MR_PATATE_05/Armature/Skeleton3D/moustache" parent_id_path=PackedInt32Array(2092881490, 672166210) index="0" unique_id=1193139562]
+layers = 32
+
+[node name="NEZ_001" parent="MR_PATATE_05/Armature/Skeleton3D/nez" parent_id_path=PackedInt32Array(2092881490, 1500688929) index="0" unique_id=1999424516]
+layers = 32
+
+[node name="YEUX_001" parent="MR_PATATE_05/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(2092881490, 1017234356) index="1" unique_id=355448820]
+layers = 32
+
+[node name="AnimationPlayer" parent="MR_PATATE_05" index="1" unique_id=368402621]
 autoplay = &"rig_mr_patate_marche"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=999104712]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014648438, 0.2938385, 0.01965332)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0014648438, 0.30021286, 0.0062561035)
 shape = SubResource("BoxShape3D_y6aj6")
 
-[editable path="MR_PATATE_05b"]
+[editable path="MR_PATATE_05"]

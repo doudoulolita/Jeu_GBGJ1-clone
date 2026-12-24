@@ -30,10 +30,17 @@ shape = SubResource("CylinderShape3D_pe210")
 
 [node name="helico_03" parent="." unique_id=1720056876 instance=ExtResource("1_j332d")]
 
-[node name="ailes" parent="helico_03/habitacle" parent_id_path=PackedInt32Array(1720056876, 1821076393) index="0" unique_id=1690727314]
-transform = Transform3D(-0.019491078, 0, 0.99981004, 0, 1, 0, -0.99981004, 0, -0.019491078, 0.039935213, 0.33508047, -0.003479302)
+[node name="habitacle" parent="helico_03" index="0" unique_id=1991133472]
+layers = 128
 
-[node name="AnimationPlayer" parent="helico_03" index="1" unique_id=1382146609]
+[node name="ailes" parent="helico_03/habitacle" index="0" unique_id=1780753582]
+transform = Transform3D(-0.019491078, 0, 0.99981004, 0, 1, 0, -0.99981004, 0, -0.019491078, 0.039935213, 0.33508047, -0.003479302)
+layers = 128
+
+[node name="rotor_queue" parent="helico_03/habitacle" index="1" unique_id=285984764]
+layers = 128
+
+[node name="AnimationPlayer" parent="helico_03" index="1" unique_id=985292050]
 autoplay = &"ailes_tournent"
 
 [node name="AnimationPlayer_R" type="AnimationPlayer" parent="helico_03" unique_id=659381398]

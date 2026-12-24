@@ -1,30 +1,46 @@
 [gd_scene format=3 uid="uid://i7kddg3gsmgi"]
 
 [ext_resource type="Script" uid="uid://bsbjnurpmnh8t" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="PackedScene" uid="uid://u10xfacv2o2t" path="res://Modeles/PereNOEL8.glb" id="2_03dsh"]
-[ext_resource type="PackedScene" uid="uid://c07ofd1h522a4" path="res://Modeles/SUCRE_D_ORGE.glb" id="3_03dsh"]
-[ext_resource type="Animation" uid="uid://d1la5xrdmdxpm" path="res://Animations/pere_noel_marche.anim" id="3_ynfra"]
-[ext_resource type="Animation" uid="uid://caaq5t2pijm1x" path="res://Animations/pere_noel_leve_bras.anim" id="4_0xmd8"]
-[ext_resource type="Animation" uid="uid://bc1vak4y5dvao" path="res://Animations/pere_noel_se_baisse.anim" id="5_ygm0i"]
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_pe210"]
-radius = 0.3
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_kjqav"]
-_data = {
-&"rig_pere_noelAction": ExtResource("3_ynfra"),
-&"rig_pere_noelAction_001": ExtResource("4_0xmd8"),
-&"rig_pere_noel_baisse": ExtResource("5_ygm0i")
-}
+[ext_resource type="PackedScene" uid="uid://bd7x0kfisxdmr" path="res://Modeles/PereNOE12.glb" id="2_evjty"]
+[ext_resource type="Animation" uid="uid://d1y2jaxa2pkcd" path="res://Animations/pere_noel_marche.anim" id="3_vkapb"]
+[ext_resource type="Animation" uid="uid://dm4vrsrxermrg" path="res://Animations/pere_noel_leve_bras.anim" id="4_8tnh6"]
+[ext_resource type="Animation" uid="uid://7pkwadpijm5b" path="res://Animations/pere_noel_attaque.anim" id="5_bevgk"]
+[ext_resource type="Animation" uid="uid://b1dof1rd8y706" path="res://Animations/pere_noel_se_baisse.anim" id="6_tputc"]
+[ext_resource type="Animation" uid="uid://rtoywrqvqixe" path="res://Animations/pere_noel_combat_debut.anim" id="7_qf4oc"]
+[ext_resource type="Animation" uid="uid://dpg7wv6mc74to" path="res://Animations/pere_noel_saute.anim" id="8_oxkxe"]
+[ext_resource type="Animation" uid="uid://dckbh2lo2fua8" path="res://Animations/sucre_dorge_grandit.anim" id="9_0w881"]
+[ext_resource type="Animation" uid="uid://bu3okwru7gxwb" path="res://Animations/sucre_dorge_reduit.anim" id="10_3rcl3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tqvmy"]
 radius = 0.426
 height = 1.6308289
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_pe210"]
+radius = 0.3
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xcs85"]
+_data = {
+&"rig_pere_noelAction": ExtResource("3_vkapb"),
+&"rig_pere_noelAction_001": ExtResource("4_8tnh6"),
+&"rig_pere_noel_attaque": ExtResource("5_bevgk"),
+&"rig_pere_noel_baisse": ExtResource("6_tputc"),
+&"rig_pere_noel_combat_debut": ExtResource("7_qf4oc"),
+&"rig_pere_noel_jump": ExtResource("8_oxkxe"),
+&"sucre_orge_aggrandissement": ExtResource("9_0w881"),
+&"sucre_orge_diminution": ExtResource("10_3rcl3")
+}
+
 [node name="Player" type="CharacterBody3D" unique_id=455204934]
 collision_layer = 2
 collision_mask = 253
 script = ExtResource("1_cvnsp")
+
+[node name="Area_player" type="Area3D" parent="." unique_id=194729936]
+collision_mask = 253
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_player" unique_id=1163544398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8090335, 0)
+shape = SubResource("CapsuleShape3D_tqvmy")
 
 [node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=1187303790]
 transform = Transform3D(1, 0, 0, 0, 0.9612617, 0.27563736, 0, -0.27563736, 0.9612617, 0, 1.5, 0)
@@ -34,10 +50,9 @@ spring_length = 3.5
 [node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=1446358081]
 transform = Transform3D(1, 0, 0, 0, 0.9817092, 0.1903868, 0, -0.1903868, 0.9817092, 0, 1.6650379, 2.0596638)
 
-[node name="PereNOEL8" parent="." unique_id=744626660 instance=ExtResource("2_03dsh")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+[node name="PereNOE12" parent="." unique_id=1459793904 instance=ExtResource("2_evjty")]
 
-[node name="Skeleton3D" parent="PereNOEL8/rig_pere_noel" parent_id_path=PackedInt32Array(744626660, 1567427898) index="0" unique_id=369605404]
+[node name="Skeleton3D" parent="PereNOE12/rig_pere_noel" parent_id_path=PackedInt32Array(1459793904, 1767276987) index="0" unique_id=522165751]
 bones/0/position = Vector3(0.16206102, 0.06851007, -0.10322312)
 bones/1/position = Vector3(0, -0.0027684793, 0.06367509)
 bones/8/rotation = Quaternion(0.98357296, 0.00017059469, -0.00092955, -0.18050918)
@@ -161,6 +176,7 @@ bones/170/scale = Vector3(0.96792763, 0.9679275, 0.9679283)
 bones/176/rotation = Quaternion(0.06880509, 0.82504433, -0.3989508, -0.3942156)
 bones/176/scale = Vector3(1.003262, 0.99350905, 1.0032617)
 bones/177/rotation = Quaternion(-6.024107e-08, 0.0037529778, -4.3805425e-08, 0.99999297)
+bones/177/scale = Vector3(0.99999964, 1.0000004, 1)
 bones/178/rotation = Quaternion(0.32477012, 0.0037456562, -0.0012818788, 0.94578475)
 bones/178/scale = Vector3(1.0004181, 0.99550974, 1.0041353)
 bones/179/rotation = Quaternion(1.0048946e-07, 0.0012561291, 8.935076e-08, 0.9999992)
@@ -210,17 +226,30 @@ bones/221/position = Vector3(-0.41361725, 0.109002374, 0.89321285)
 bones/221/rotation = Quaternion(-0.2713527, 0.8855219, 0.11440816, 0.3593461)
 bones/221/scale = Vector3(1.0000001, 18.95629, 1.0000001)
 
-[node name="pere_noel" parent="PereNOEL8/rig_pere_noel/Skeleton3D" index="0" unique_id=2137960684]
+[node name="hand_ik_L" parent="PereNOE12/rig_pere_noel/Skeleton3D" index="0" unique_id=940963324]
+transform = Transform3D(-0.72150487, 0.20110022, -0.6625627, -0.34264424, -0.93521404, 0.08927106, -0.60168564, 0.2914328, 0.74366736, 0.46931306, 0.7261167, 0.00027279643)
+
+[node name="SUCRE D\'ORGE" parent="PereNOE12/rig_pere_noel/Skeleton3D/hand_ik_L" index="0" unique_id=1031169746]
+transform = Transform3D(0.54399294, -1.4696133, 0.9641915, 1.7186824, 0.23332398, -0.61404264, 0.36818513, 1.0821985, 1.4417498, -0.015475821, 0.13705221, 0.061650027)
 layers = 2
 
-[node name="AnimationPlayer2" type="AnimationPlayer" parent="PereNOEL8" unique_id=634344501]
-libraries/ = SubResource("AnimationLibrary_kjqav")
+[node name="pere_noel" parent="PereNOE12/rig_pere_noel/Skeleton3D" index="1" unique_id=325107817]
+layers = 2
 
-[node name="SUCRE_D_ORGE" parent="PereNOEL8" unique_id=461152174 instance=ExtResource("3_03dsh")]
-transform = Transform3D(0.78170794, -0.61073756, 1.6671926, -1.6048237, 0.5363353, 0.9489383, -0.75965285, -1.7615179, -0.28910756, -0.44041744, 0.6183277, 0.019560726)
+[node name="AnimationPlayer" parent="PereNOE12" index="1" unique_id=1598758476]
+autoplay = &"rig_pere_noelAction"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="PereNOE12" unique_id=1150339139]
+libraries/ = SubResource("AnimationLibrary_xcs85")
+
+[node name="AnimationPlayer3" type="AnimationPlayer" parent="PereNOE12" unique_id=1056356911]
+libraries/ = SubResource("AnimationLibrary_xcs85")
+
+[node name="AnimationPlayer4" type="AnimationPlayer" parent="PereNOE12" unique_id=128373849]
+libraries/ = SubResource("AnimationLibrary_xcs85")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1767093457]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8090335, 0)
 shape = SubResource("CapsuleShape3D_tqvmy")
 
-[editable path="PereNOEL8"]
+[editable path="PereNOE12"]
