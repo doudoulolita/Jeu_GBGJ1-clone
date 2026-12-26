@@ -11,7 +11,5 @@ Touche J pour immobiliser les jouets.
 
 Touche B pour préparer le combat avec le boss, V pour donner des coups de sucre d'orge.
 
-https://github.com/doudoulolita/Jeu_GBGJ1-clone/blob/main/videos/20261226_godot_cosy_team_project.mp4
-
 ![Capture jeu godot Baguette Game Jam avec Godot](images/capture_jeu.png)
 
