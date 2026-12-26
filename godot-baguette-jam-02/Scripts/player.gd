@@ -25,7 +25,9 @@ var player_near_toy: bool = false
 var toy = ""
 
 var coups_donnes = 0
+var player_debut_combat : bool = false
 var player_combat_boss : bool = false
+var player_fin_combat : bool = false
 
 func _ready() -> void:
 	
@@ -89,10 +91,11 @@ func _physics_process(_delta: float) -> void:
 		velocity.z = 0
 		Player.global_rotation.y = deg_to_rad(90)	
 		anim_combat.play("rig_pere_noel_combat_debut")
-		anim_sucredorge.play("sucre_orge_aggrandissement")		
-		player_combat_boss = true
+		anim_sucredorge.play("sucre_orge_aggrandissement")	
+		player_debut_combat = true	
+
 		
-	if (Input.is_action_just_pressed("Attack2") and player_combat_boss == true):
+	if (Input.is_action_just_pressed("Attack2") and player_debut_combat == true):
 		var target_pos := Vector3(boss.global_position.x, boss.global_position.y, boss.global_position.z)
 		look_at(-target_pos, Vector3.UP)
 		velocity.x = 0
@@ -100,19 +103,19 @@ func _physics_process(_delta: float) -> void:
 		Player.global_rotation.y = deg_to_rad(90)	
 		anim_attaque.play("rig_pere_noel_attaque")
 		coups_donnes +=1
-		print("coups père Noel = "+ str(coups_donnes))
-		player_combat_boss = true
+		print("coups père Noel = "+ str(coups_donnes))	
+		player_combat_boss = true	
 		
-		if(player_combat_boss == true):
-			if(coups_donnes > boss.coups_boss):
-				tele.count.text = "Gagné !"
-				anim_attaque.play("rig_pere_noel_victoire")
-			elif(coups_donnes < boss.coups_boss):
-				tele.count.text = "Perdu !"
-				anim_attaque.play("rig_pere_noel_defaite")
-			else:
-				tele.count.text = "Ex-aequo !"
-				anim_attaque.pause()		
+	if(Input.is_action_just_pressed("Fin_combat") and player_combat_boss == true):
+		if(coups_donnes > boss.coups_boss):
+			anim_attaque.play("rig_pere_noel_victoire")
+		elif(coups_donnes < boss.coups_boss):
+			anim_attaque.play("rig_pere_noel_defaite")
+		elif(coups_donnes == 0 and boss.coups_boss== 0):
+			anim_attaque.play("rig_pere_noel_defaite")
+		elif(coups_donnes == boss.coups_boss):
+			anim_attaque.play("rig_pere_noel_victoire")
+		player_fin_combat= true
 
 	# Immobilisation des jouets avec	la touche J
 	if (Input.is_action_just_pressed("Stop") and player_near_toy == true):
@@ -173,7 +176,3 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 func _on_area_boss_body_entered(body: Node3D) -> void:
 	if(body.name=="Player"):
 		player_near_boss = true
-
-func _on_area_boss_body_exited(body: Node3D) -> void:
-	if(body.name=="Player"):
-		player_near_boss = false

@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://weov5b3gascv"]
 
 [ext_resource type="Script" uid="uid://dfn2s4b3372sf" path="res://Scripts/boss.gd" id="1_7p283"]
-[ext_resource type="PackedScene" uid="uid://bjgukr1qic5dh" path="res://Modeles/ourson-06c.glb" id="1_d56o2"]
+[ext_resource type="PackedScene" uid="uid://ddainyjq4iivk" path="res://Modeles/ourson_07.glb" id="2_7p283"]
+[ext_resource type="Animation" uid="uid://idgjrqxe704y" path="res://Animations/nounours_combat.anim" id="3_u1fd8"]
+[ext_resource type="Animation" uid="uid://dvo8c84a5cwhm" path="res://Animations/nounours_defaite.anim" id="4_5apfa"]
+[ext_resource type="Animation" uid="uid://ch3pd2x8blh6o" path="res://Animations/nounours_leve_bras.anim" id="5_os7ft"]
+[ext_resource type="Animation" uid="uid://2xhxu1g4ani5" path="res://Animations/nounours_marche.anim" id="6_6f1c4"]
+[ext_resource type="Animation" uid="uid://dielurysbn24m" path="res://Animations/nounours_victoire.anim" id="7_1ujeu"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pe210"]
 radius = 0.16748047
 height = 0.51678467
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_os4lp"]
+_data = {
+&"nounours_combat": ExtResource("3_u1fd8"),
+&"nounours_defaite": ExtResource("4_5apfa"),
+&"nounours_leve_bras": ExtResource("5_os7ft"),
+&"nounours_marche": ExtResource("6_6f1c4"),
+&"nounours_victoire": ExtResource("7_1ujeu")
+}
 
 [node name="Boss" type="CharacterBody3D" unique_id=1155427576]
 collision_layer = 4
@@ -20,29 +34,38 @@ collision_mask = 251
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25454712, 0)
 shape = SubResource("CapsuleShape3D_pe210")
 
-[node name="ourson" parent="." unique_id=644590462 instance=ExtResource("1_d56o2")]
+[node name="ourson" parent="." unique_id=688247925 instance=ExtResource("2_7p283")]
 
-[node name="Skeleton3D" parent="ourson/nounours" parent_id_path=PackedInt32Array(644590462, 1148837226) index="0" unique_id=1303070627]
+[node name="Skeleton3D" parent="ourson/nounours" parent_id_path=PackedInt32Array(688247925, 1455031438) index="0" unique_id=1253353156]
 bones/2/rotation = Quaternion(-0.07177631, -0.074745424, -0.7217702, 0.6843311)
 bones/3/rotation = Quaternion(-0.07027228, 0.029948454, -0.4268329, 0.90109855)
 bones/4/rotation = Quaternion(0.16605166, -0.004988215, -0.01523812, 0.9859867)
 bones/5/rotation = Quaternion(0.0047959136, -0.009639951, -0.043910183, 0.9989775)
 bones/6/position = Vector3(1.0771228e-09, 0.060559988, -1.1609773e-08)
-bones/7/rotation = Quaternion(-0.070670314, -0.03395696, 0.48486742, 0.87106615)
+bones/7/rotation = Quaternion(-0.070670314, -0.033956956, 0.48486745, 0.8710661)
 bones/8/rotation = Quaternion(0.16605166, 0.0049882117, 0.0152381295, 0.9859867)
+bones/9/rotation = Quaternion(0.004795915, 0.0096398005, 0.043910153, 0.9989775)
+bones/10/rotation = Quaternion(-0.20312437, 0.00034374438, -0.019874655, 0.97895116)
 bones/11/rotation = Quaternion(0.090413935, -1.965047e-09, -2.5622617e-09, 0.99590427)
 
-[node name="Avant_Bras_L_002" parent="ourson/nounours/Skeleton3D" index="0" unique_id=2003079158]
+[node name="Avant_Bras_L_002" parent="ourson/nounours/Skeleton3D" index="0" unique_id=122566154]
 transform = Transform3D(-0.8509986, 0.5183021, -0.08464381, -0.5237684, -0.82587475, 0.20879942, 0.03831602, 0.22202185, 0.9742886, 0.15654075, 0.24475035, 0.0121801365)
 
-[node name="canne_boss" parent="ourson/nounours/Skeleton3D/Avant_Bras_L_002" index="0" unique_id=1942364062]
+[node name="canne_boss" parent="ourson/nounours/Skeleton3D/Avant_Bras_L_002" index="0" unique_id=1428382967]
 layers = 4
 
-[node name="nounours_001" parent="ourson/nounours/Skeleton3D" index="1" unique_id=1435541715]
+[node name="nounours_001" parent="ourson/nounours/Skeleton3D" index="1" unique_id=375746844]
 layers = 4
 
-[node name="AnimationPlayer" parent="ourson" index="1" unique_id=498536785]
+[node name="AnimationPlayer" parent="ourson" index="1" unique_id=1506212534]
 autoplay = &"nounours_marche"
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="ourson" unique_id=1027798093]
+libraries/ = SubResource("AnimationLibrary_os4lp")
+autoplay = &"nounours_combat"
+
+[node name="AnimationPlayer3" type="AnimationPlayer" parent="ourson" unique_id=1243764353]
+libraries/ = SubResource("AnimationLibrary_os4lp")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=227268201]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25494385, 0)

@@ -49,3 +49,13 @@ func _process(_delta: float) -> void:
 	if (player.player_combat_boss == true):	
 		count.text = "coups père Noel = "+ str(player.coups_donnes)
 		count.text += " \ncoups boss = " + str(boss.coups_boss)
+
+	if(player.player_fin_combat == true):
+		if(player.coups_donnes > boss.coups_boss):
+			count.text = "Gagné !"
+		elif(player.coups_donnes < boss.coups_boss):
+			count.text = "Perdu !"
+		elif(player.coups_donnes == 0 and boss.coups_boss== 0):
+			count.text = "Combat nul !"
+		elif(player.coups_donnes == boss.coups_boss):
+			count.text = "Ex-aequo !"
