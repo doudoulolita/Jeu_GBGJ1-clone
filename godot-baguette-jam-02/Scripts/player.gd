@@ -3,18 +3,18 @@ extends CharacterBody3D
 @export var mouse_sensitivity := 0.002
 
 @onready var tele = get_parent().get_node("Television")
-
 @onready var boss = get_parent().get_node("Boss")
 
-@onready var Player = $PereNOE12
+@onready var Player = $pere_noel_13
 
 # Players des animations du joueur
-@onready var anim: AnimationPlayer = $PereNOE12/AnimationPlayer
-@onready var anim2: AnimationPlayer = $PereNOE12/AnimationPlayer2
-@onready var anim3: AnimationPlayer = $PereNOE12/AnimationPlayer3
-@onready var anim_combat: AnimationPlayer = $PereNOE12/AnimationPlayer4
-@onready var anim_attaque: AnimationPlayer = $PereNOE12/AnimationPlayer5
-@onready var anim_sucredorge: AnimationPlayer = $PereNOE12/AnimationPlayer6
+@onready var anim: AnimationPlayer = $pere_noel_13/AnimationPlayer
+@onready var anim2: AnimationPlayer = $pere_noel_13/AnimationPlayer2
+@onready var anim3: AnimationPlayer = $pere_noel_13/AnimationPlayer3
+@onready var anim_combat: AnimationPlayer = $pere_noel_13/AnimationPlayer4
+@onready var anim_attaque: AnimationPlayer = $pere_noel_13/AnimationPlayer5
+@onready var anim_sucredorge: AnimationPlayer = $pere_noel_13/AnimationPlayer6
+
 
 var speed = 5.0
 const JUMP_VELOCITY = 4.5
@@ -23,6 +23,9 @@ var player_near_boss : bool = false
 var player_near_toy: bool = false
 
 var toy = ""
+
+var coups_donnes = 0
+var player_combat_boss : bool = false
 
 func _ready() -> void:
 	
@@ -87,18 +90,33 @@ func _physics_process(_delta: float) -> void:
 		Player.global_rotation.y = deg_to_rad(90)	
 		anim_combat.play("rig_pere_noel_combat_debut")
 		anim_sucredorge.play("sucre_orge_aggrandissement")		
+		player_combat_boss = true
 		
-	if (Input.is_action_just_pressed("Attack2")):
+	if (Input.is_action_just_pressed("Attack2") and player_combat_boss == true):
 		var target_pos := Vector3(boss.global_position.x, boss.global_position.y, boss.global_position.z)
 		look_at(-target_pos, Vector3.UP)
 		velocity.x = 0
 		velocity.z = 0
 		Player.global_rotation.y = deg_to_rad(90)	
 		anim_attaque.play("rig_pere_noel_attaque")
-	
+		coups_donnes +=1
+		print("coups père Noel = "+ str(coups_donnes))
+		player_combat_boss = true
+		
+		if(player_combat_boss == true):
+			if(coups_donnes > boss.coups_boss):
+				tele.count.text = "Gagné !"
+				anim_attaque.play("rig_pere_noel_victoire")
+			elif(coups_donnes < boss.coups_boss):
+				tele.count.text = "Perdu !"
+				anim_attaque.play("rig_pere_noel_defaite")
+			else:
+				tele.count.text = "Ex-aequo !"
+				anim_attaque.pause()		
+
 	# Immobilisation des jouets avec	la touche J
 	if (Input.is_action_just_pressed("Stop") and player_near_toy == true):
-		$PereNOE12.rotation.y = deg_to_rad(0)
+		$pere_noel_13.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")
 
 	move_and_slide()

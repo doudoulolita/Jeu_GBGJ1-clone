@@ -3,6 +3,7 @@ extends Node3D
 @onready var count = get_parent().get_node("Television/Label3D") as Label3D
 
 @onready var player = get_parent().get_node("Player")
+@onready var boss = get_parent().get_node("Boss")
 
 @onready var  poney = get_parent().get_node("Poney")
 @onready var  bonhomme = get_parent().get_node("Bonhomme")
@@ -23,6 +24,7 @@ func _process(_delta: float) -> void:
 		score += 1
 		count.text = str(score)
 		count.text += "\n1 poney \n"
+
 			
 	if (Input.is_action_just_pressed("Stop") and bonhomme.player_near_bonhomme == true):
 		score += 2
@@ -42,4 +44,8 @@ func _process(_delta: float) -> void:
 	if (Input.is_action_just_pressed("Stop") and helico.player_near_helico == true):
 		score += 5
 		count.text = str(score)
-		count.text += "\n1 helico \n"
+		count.text += "\n1 helico \n"	
+		
+	if (player.player_combat_boss == true):	
+		count.text = "coups père Noel = "+ str(player.coups_donnes)
+		count.text += " \ncoups boss = " + str(boss.coups_boss)

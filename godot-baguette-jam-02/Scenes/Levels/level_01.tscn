@@ -27,8 +27,6 @@ ambient_light_source = 2
 ambient_light_color = Color(0.2772962, 0.22472411, 0.39014652, 1)
 ambient_light_energy = 2.97
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_kjqav"]
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_tqvmy"]
 size = Vector2(6.505, 10.755)
 
@@ -426,9 +424,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050188065, 2.6698685, 0.85
 light_color = Color(0.6027776, 0.83815736, 0.8500234, 1)
 light_energy = 2.5
 
-[node name="Player_PereNOEL8#AnimationPlayer3" type="AnimationPlayer" parent="." unique_id=1193910909]
-libraries/ = SubResource("AnimationLibrary_kjqav")
-
 [node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=10035444]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.050188065, 2.6698685, -4.551067)
 light_color = Color(0.77343154, 0.6380283, 0.8642891, 1)
@@ -511,10 +506,10 @@ transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 3.56
 [node name="Fenetre" parent="." unique_id=490837997 instance=ExtResource("8_bmcj7")]
 transform = Transform3D(0.68, 0, 0, 0, 0.68, 0, 0, 0, 0.68, -1.1508422, 0.97077894, -6.250871)
 
-[node name="AnimationPlayer" parent="Fenetre/fenetre-bas-colonly2" parent_id_path=PackedInt32Array(490837997, 306954916) index="1" unique_id=1636611987]
+[node name="AnimationPlayer" parent="Fenetre/fenetre-bas-colonly2" parent_id_path=PackedInt32Array(490837997, 306954916) index="1" unique_id=537021778]
 autoplay = &"fenetre-bas-colonlyAction"
 
-[node name="AnimationPlayer" parent="Fenetre/fenetre-bas2" parent_id_path=PackedInt32Array(490837997, 1670374479) index="1" unique_id=1395401829]
+[node name="AnimationPlayer" parent="Fenetre/fenetre-bas2" parent_id_path=PackedInt32Array(490837997, 1670374479) index="1" unique_id=1262207109]
 autoplay = &"fenetre-basAction"
 
 [node name="Television" parent="." unique_id=893040426 instance=ExtResource("10_j0t0u")]
@@ -523,13 +518,13 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.6
 [node name="Horloge" parent="." unique_id=751728715 instance=ExtResource("15_fj6kk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6946611, 1.4564791, -6.216436)
 
-[node name="aiguille-grande" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="0" unique_id=1438767279]
+[node name="aiguille-grande" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="0" unique_id=1835529663]
 transform = Transform3D(-1, 8.742278e-08, 1.7083193e-14, -8.742278e-08, -1, -2.6871768e-07, -6.408853e-15, -2.6871768e-07, 1, 0, 0.40877444, 0.07818193)
 
-[node name="aiguille-petite" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="1" unique_id=1116238862]
+[node name="aiguille-petite" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="1" unique_id=1739415131]
 transform = Transform3D(-1, -1.509958e-07, 0, 1.509958e-07, -1, 0, 0, 0, 1, 0, 0.40877444, 0.07818193)
 
-[node name="AnimationPlayer" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="3" unique_id=1357902457]
+[node name="AnimationPlayer" parent="Horloge/horloge2" parent_id_path=PackedInt32Array(751728715, 1670924602) index="3" unique_id=646929109]
 autoplay = &"aiguille-grandeAction"
 
 [node name="Player" parent="." unique_id=455204934 instance=ExtResource("13_flehy")]
@@ -537,9 +532,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4674654, -0.0066245794, 1.
 
 [node name="Area_player" parent="Player" index="0" unique_id=194729936]
 collision_layer = 2
-
-[node name="SUCRE D\'ORGE" parent="Player/PereNOE12/rig_pere_noel/Skeleton3D/hand_ik_L" parent_id_path=PackedInt32Array(455204934, 1459793904, 1077950226) index="0" unique_id=564873004]
-transform = Transform3D(0.5439929, -1.4696133, 0.9641915, 1.7186825, 0.233324, -0.6140425, 0.36818507, 1.0821985, 1.4417499, -0.015475821, 0.13705221, 0.061650027)
 
 [node name="Boss" parent="." unique_id=1155427576 instance=ExtResource("16_md046")]
 transform = Transform3D(-2.1175168, 0, -1.3289553, 0, 2.5000005, 0, 1.3289553, 0, -2.1175168, 1.7889342, 0, 1.8667135)
@@ -561,7 +553,7 @@ transform = Transform3D(-1.3529276, 0, -0.6477553, 0, 1.5, 0, 0.6477553, 0, -1.3
 [node name="Area_bonhomme" parent="Bonhomme" index="0" unique_id=787066819]
 collision_layer = 0
 
-[node name="AnimationPlayer" parent="Bonhomme/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=293673598]
+[node name="AnimationPlayer" parent="Bonhomme/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=603078851]
 autoplay = &"rig_bonhomme_marche"
 
 [node name="AnimationPlayer_bonhomme" type="AnimationPlayer" parent="Bonhomme" unique_id=428309464]
@@ -571,7 +563,7 @@ autoplay = &"bonhomme_deplacement"
 [node name="Patate" parent="." unique_id=905935729 instance=ExtResource("13_ge2ro")]
 transform = Transform3D(-1.2634796, 0, -0.8084681, 0, 1.4999999, 0, 0.8084681, 0, -1.2634796, 2.963092, 0, 1.3572721)
 
-[node name="corps_001" parent="Patate/MR_PATATE_05/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(905935729, 2092881490, 1017234356) index="0" unique_id=962826763]
+[node name="corps_001" parent="Patate/MR_PATATE_05/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(905935729, 2092881490, 286102635) index="0" unique_id=1191655664]
 layers = 32
 
 [node name="AnimationPlayer_patate" type="AnimationPlayer" parent="Patate" unique_id=79695755]
@@ -581,7 +573,7 @@ autoplay = &"mr_patate_deplacement"
 [node name="Voiture" parent="." unique_id=583467997 instance=ExtResource("17_6ag6h")]
 transform = Transform3D(-0.71213174, 0, -0.36451113, 0, 0.8, 0, 0.36451113, 0, -0.71213174, 2.4111714, 0, 0.34445363)
 
-[node name="habitacle_voiture" parent="Voiture/Voiture_03" parent_id_path=PackedInt32Array(583467997, 1560113986) index="0" unique_id=1804416886]
+[node name="habitacle_voiture" parent="Voiture/Voiture_03" parent_id_path=PackedInt32Array(583467997, 1560113986) index="0" unique_id=517050447]
 transform = Transform3D(0.8000018, 0, 0, 0, 0.8000001, 0, 0, 0, 0.8000017, 0.8214685, 0.12582453, -0.60765696)
 
 [node name="AnimationPlayer_voiture" type="AnimationPlayer" parent="Voiture" unique_id=2142777136]
@@ -629,7 +621,7 @@ autoplay = &"deplacement_helico"
 [editable path="Horloge"]
 [editable path="Horloge/horloge2"]
 [editable path="Player"]
-[editable path="Player/PereNOE12"]
+[editable path="Player/pere_noel_13"]
 [editable path="Boss"]
 [editable path="Boss/ourson"]
 [editable path="Poney"]
