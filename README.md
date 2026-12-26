@@ -1,5 +1,5 @@
-
 # Jeu_GBGJ1
+https://github.com/user-attachments/assets/43335b7f-2abd-49cb-95c7-9ba1c77a0357
 Le boss a rendu les jouets vivants !
 Ils s'enfuient vers la fenêtre.
 Le père Noël doit les stopper avec son sucre d'orge avant qu'ils ne sautent !
