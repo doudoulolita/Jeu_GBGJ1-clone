@@ -1,6 +1,6 @@
 https://github.com/user-attachments/assets/43335b7f-2abd-49cb-95c7-9ba1c77a0357
 
-# Jeu_GBGJ1
+# Jeu_GBGJ1 - version publique
 
 Le boss a rendu les jouets vivants !
 Ils s'enfuient vers la fenêtre.
@@ -15,6 +15,8 @@ Touche J pour immobiliser les jouets.
 Touche B pour préparer le combat avec le boss, V pour donner des coups de sucre d'orge et enfin touche C pour connaître le résultat du combat.
 
 Le score s'affiche sur la télé.
+
+Jouable dans un navigateur sur https://doudoulolita.itch.io/cosy-team-project
 
 ![Capture jeu godot Baguette Game Jam avec Godot](images/capture_jeu.png)
 
