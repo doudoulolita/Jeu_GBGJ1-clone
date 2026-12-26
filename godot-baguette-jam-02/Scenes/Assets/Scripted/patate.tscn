@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://bs4sqc2tar5n4"]
 
-[ext_resource type="Script" uid="uid://co1wbd27511ir" path="res://Scripts/mr_patate.gd" id="1_y6aj6"]
+[ext_resource type="Script" uid="uid://co1wbd27511ir" path="res://Scripts/patate.gd" id="1_y6aj6"]
 [ext_resource type="PackedScene" uid="uid://bxq54wcuulk2g" path="res://Modeles/Jouets/MR_PATATE_05b.glb" id="2_y6aj6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_y6aj6"]
 size = Vector3(0.34405518, 0.66509247, 0.22515869)
 
-[node name="Mr_patate" type="CharacterBody3D" unique_id=905935729]
+[node name="Patate" type="CharacterBody3D" unique_id=905935729]
 collision_layer = 32
 collision_mask = 223
 script = ExtResource("1_y6aj6")

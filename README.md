@@ -4,10 +4,12 @@ Ils s'enfuient vers la fenêtre.
 Le père Noël doit les stopper avec son sucre d'orge avant qu'ils ne sautent !
 
 
-Touches ZSQD pour la déplacement.
+Touches ZSQD pour le déplacement.
 touche Espace pour le saut.
+
 Touche J pour immobiliser les jouets.
-Touche B pour le combat avec le boss.
+
+Touche B pour préparer le combat avec le boss, V pour donner des coups de sucre d'orge.
 
 ![Capture jeu godot Baguette Game Jam avec Godot](images/capture_jeu.png)
 

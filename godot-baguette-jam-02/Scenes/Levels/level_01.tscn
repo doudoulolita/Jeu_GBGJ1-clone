@@ -6,27 +6,19 @@
 [ext_resource type="PackedScene" uid="uid://cgg3wrjnvm3fi" path="res://Scenes/Assets/Unscripted/cadeau.tscn" id="7_ge2ro"]
 [ext_resource type="PackedScene" uid="uid://dfppbmha3la2q" path="res://Scenes/Assets/Unscripted/etagere.tscn" id="7_mb1if"]
 [ext_resource type="PackedScene" uid="uid://cxutpk8su5t4x" path="res://Scenes/Assets/Unscripted/fenetre.tscn" id="8_bmcj7"]
-[ext_resource type="PackedScene" uid="uid://k58ej8q2uyp4" path="res://Scenes/Assets/Scripted/jouet_humain.tscn" id="9_j5tiy"]
+[ext_resource type="PackedScene" uid="uid://k58ej8q2uyp4" path="res://Scenes/Assets/Scripted/bonhomme.tscn" id="9_j5tiy"]
 [ext_resource type="PackedScene" uid="uid://tos553b33mdv" path="res://Scenes/Assets/Unscripted/television.tscn" id="10_j0t0u"]
 [ext_resource type="PackedScene" uid="uid://7rj0b6t1k8dw" path="res://Scenes/Assets/Unscripted/etagere_petite.tscn" id="12_g38v2"]
 [ext_resource type="PackedScene" uid="uid://i7kddg3gsmgi" path="res://Scenes/Assets/Scripted/player.tscn" id="13_flehy"]
-[ext_resource type="PackedScene" uid="uid://bs4sqc2tar5n4" path="res://Scenes/Assets/Scripted/mr_patate.tscn" id="13_ge2ro"]
-[ext_resource type="Animation" uid="uid://d1y2jaxa2pkcd" path="res://Animations/pere_noel_marche.anim" id="14_00gvn"]
+[ext_resource type="PackedScene" uid="uid://bs4sqc2tar5n4" path="res://Scenes/Assets/Scripted/patate.tscn" id="13_ge2ro"]
 [ext_resource type="PackedScene" uid="uid://1edlamniov7k" path="res://Scenes/Assets/Unscripted/mur.tscn" id="14_flehy"]
-[ext_resource type="Animation" uid="uid://dm4vrsrxermrg" path="res://Animations/pere_noel_leve_bras.anim" id="15_4xlpl"]
 [ext_resource type="PackedScene" uid="uid://bst5r6x0eh1vn" path="res://Scenes/Assets/Unscripted/horloge.tscn" id="15_fj6kk"]
 [ext_resource type="PackedScene" uid="uid://dt5an0p2brsxg" path="res://Scenes/Assets/Scripted/poney.tscn" id="16_6ag6h"]
-[ext_resource type="Animation" uid="uid://7pkwadpijm5b" path="res://Animations/pere_noel_attaque.anim" id="16_clbrb"]
 [ext_resource type="PackedScene" uid="uid://weov5b3gascv" path="res://Scenes/Assets/Scripted/boss.tscn" id="16_md046"]
-[ext_resource type="Animation" uid="uid://b1dof1rd8y706" path="res://Animations/pere_noel_se_baisse.anim" id="16_tfrt2"]
 [ext_resource type="PackedScene" uid="uid://cly0fqcviluhs" path="res://Scenes/Assets/Unscripted/cheminée.tscn" id="16_uvcnl"]
 [ext_resource type="PackedScene" uid="uid://c3efga4m82k2o" path="res://Scenes/Assets/Scripted/voiture.tscn" id="17_6ag6h"]
-[ext_resource type="Animation" uid="uid://rtoywrqvqixe" path="res://Animations/pere_noel_combat_debut.anim" id="18_6kgcr"]
 [ext_resource type="PackedScene" uid="uid://cq2kab3ggd3g3" path="res://Scenes/Assets/Scripted/helico.tscn" id="18_md046"]
 [ext_resource type="PackedScene" uid="uid://cwphivr5c46pd" path="res://Scenes/Assets/Unscripted/pouf.tscn" id="19_7j1n4"]
-[ext_resource type="Animation" uid="uid://dpg7wv6mc74to" path="res://Animations/pere_noel_saute.anim" id="19_ixghq"]
-[ext_resource type="Animation" uid="uid://dckbh2lo2fua8" path="res://Animations/sucre_dorge_grandit.anim" id="20_xpmi2"]
-[ext_resource type="Animation" uid="uid://bu3okwru7gxwb" path="res://Animations/sucre_dorge_reduit.anim" id="21_e7flt"]
 
 [sub_resource type="Environment" id="Environment_pe210"]
 background_mode = 1
@@ -45,18 +37,6 @@ albedo_color = Color(0.61280864, 0.4213243, 0.9345876, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_tqvmy"]
 size = Vector3(8.051727, 0.1506958, 10.2089)
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_xcs85"]
-_data = {
-&"rig_pere_noelAction": ExtResource("14_00gvn"),
-&"rig_pere_noelAction_001": ExtResource("15_4xlpl"),
-&"rig_pere_noel_attaque": ExtResource("16_clbrb"),
-&"rig_pere_noel_baisse": ExtResource("16_tfrt2"),
-&"rig_pere_noel_combat_debut": ExtResource("18_6kgcr"),
-&"rig_pere_noel_jump": ExtResource("19_ixghq"),
-&"sucre_orge_aggrandissement": ExtResource("20_xpmi2"),
-&"sucre_orge_diminution": ExtResource("21_e7flt")
-}
 
 [sub_resource type="Animation" id="Animation_0csu2"]
 length = 0.001
@@ -122,7 +102,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_6ag6h"]
 length = 0.001
-loop_mode = 1
+loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -151,6 +131,7 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="Animation_uvcnl"]
 resource_name = "poney_deplacement"
 length = 14.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -184,7 +165,7 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_7j1n4"]
 length = 0.001
-loop_mode = 1
+loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -212,7 +193,8 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_md046"]
 resource_name = "bonhomme_deplacement"
-length = 12.0
+length = 11.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -220,7 +202,7 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.96564, 7.766667, 8.775717, 9.109049, 9.781641, 10.175716, 10.746256, 10.767693, 11.775179),
+"times": PackedFloat32Array(0, 3.1, 6.9010267, 7.9100766, 8.243408, 8.916, 9.310076, 9.880615, 9.902052, 10.909538),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(2.4726026, 0, 1.6631756), Vector3(-1.6339462, 0, 0.38339543), Vector3(-1.6339462, 0, -5.318321), Vector3(-1.4998798, 0.42993268, -5.8264236), Vector3(-1.4998798, 0.42993268, -5.8264236), Vector3(-1.4998798, 0.81776726, -6.022735), Vector3(-1.4998798, 0.81776726, -6.022735), Vector3(-1.4998798, 1.2008138, -6.314808), Vector3(-1.4855156, 1.1816616, -6.271715), Vector3(-1.4855156, 0.319807, -6.745735)]
@@ -232,7 +214,7 @@ tracks/1/path = NodePath(".:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 3.96564),
+"times": PackedFloat32Array(0, 3.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0, -2.6950643, 0), Vector3(0, -2.6950643, 0)]
@@ -246,7 +228,6 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_bn014"]
 length = 0.001
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -274,7 +255,8 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_l7iqe"]
 resource_name = "mr_patate_deplacement"
-length = 17.0
+length = 19.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -282,7 +264,7 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.0087705, 4.0249777, 5.0212593, 5.4994745, 6.017541, 7.013822, 7.57174, 8.010104, 8.528171, 8.767278, 9.006386, 10.002667, 13.028696, 14.005052, 14.961482, 15.97769, 15.997615, 17),
+"times": PackedFloat32Array(0, 5.0087705, 6.0249777, 7.0212593, 7.4994745, 8.017541, 9.013823, 9.57174, 10.010104, 10.528171, 10.767278, 11.006386, 12.002667, 15.028696, 16.00505, 16.961483, 17.97769, 17.997616, 19),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(2.963092, 0, 1.3572721), Vector3(1.4515622, 0, -0.40298975), Vector3(0.92897916, 0.57446134, -0.40298975), Vector3(0.92897916, 0.57446134, -0.40298975), Vector3(0.92897916, 0.99114925, -0.7522788), Vector3(0.92897916, 0.87789404, -1.2800072), Vector3(0.7465832, 0.87789404, -2.328783), Vector3(0.7465832, 0.83927536, -2.775991), Vector3(0.7465832, 0.5795554, -3.0376122), Vector3(1.0050108, 0.5795554, -3.037612), Vector3(1.2870436, 0.4557207, -3.1576853), Vector3(1.5690775, -0.0068507195, -3.2777593), Vector3(1.7190435, -0.0068507195, -3.696329), Vector3(-0.5805571, -0.0068507195, -5.361244), Vector3(-0.7693876, 0.41462284, -5.8240175), Vector3(-0.7693875, 0.808794, -6.0246224), Vector3(-0.8789489, 1.1945382, -6.197421), Vector3(-0.8810971, 1.199025, -6.13928), Vector3(-0.8810971, 0.4748718, -6.742741)]
@@ -294,7 +276,7 @@ tracks/1/path = NodePath(".:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 6.017541, 7.5916653, 7.6315165, 8.049955, 9.026311, 9.524452, 10.022593, 13.011437, 14.027644),
+"times": PackedFloat32Array(0, 8.017541, 9.591665, 9.631516, 10.049955, 11.026311, 11.524452, 12.022593, 15.011437, 16.027645),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Vector3(0, -2.5723686, 0), Vector3(0, -2.5723686, 0), Vector3(0, -2.5723686, 0), Vector3(0, 3.086692, 0), Vector3(0, 2.253463, 0), Vector3(0, 2.0648427, 0), Vector3(0, 2.6476305, 0), Vector3(0, 4.1085052, 0), Vector3(0, 4.1085052, 0), Vector3(0, 3.2323499, 0)]
@@ -308,7 +290,6 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_00gvn"]
 length = 0.001
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -336,7 +317,8 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_4xlpl"]
 resource_name = "Voiture_deplacement"
-length = 18.0
+length = 12.0
+loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -344,10 +326,10 @@ tracks/0/path = NodePath("Voiture_03/habitacle_voiture:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.01, 1.270579, 1.9372449, 2.2589555, 3.1970315, 3.237245, 4.2039123, 4.9679747, 6.266667, 7.3333335),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 3.6333332, 4.6916666, 5.937246, 6.603912, 6.9256225, 7.863699, 7.9039116, 8.870579, 9.634642, 10.933334, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(2.9675932, 0.12582453, -2.439148), Vector3(2.520345, 0.12582453, -1.0446668), Vector3(1.5995543, 0.12582453, 1.4643066), Vector3(0.9312825, 0.12582453, 2.769884), Vector3(0.9312825, 0.12582453, 2.769884), Vector3(-0.04536152, 0.12582453, 3.0211098), Vector3(-0.045361757, 0.12582453, 3.02111), Vector3(-1.7854371, 0.12582453, 2.3969674), Vector3(-1.9552441, 0.18237916, 2.3100507), Vector3(-2.243867, 0.30394337, 2.1623168), Vector3(-3.3560357, 0.30394337, 1.593044)]
+"values": [Vector3(2.9675932, 0.12582453, -2.439148), Vector3(2.9675932, 0.12582453, -2.439148), Vector3(2.520345, 0.12582453, -1.0446668), Vector3(1.5995543, 0.12582453, 1.4643066), Vector3(0.9312825, 0.12582453, 2.769884), Vector3(0.9312825, 0.12582453, 2.769884), Vector3(-0.04536152, 0.12582453, 3.0211098), Vector3(-0.045361757, 0.12582453, 3.02111), Vector3(-1.7854371, 0.12582453, 2.3969674), Vector3(-1.9552441, 0.18237916, 2.3100507), Vector3(-2.243867, 0.30394337, 2.1623168), Vector3(-3.3560357, 0.30394337, 1.593044)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -356,10 +338,10 @@ tracks/1/path = NodePath("Voiture_03/habitacle_voiture:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.01, 1.270579, 1.9372449, 2.2589555, 3.1970315, 3.237245, 4.2039123, 4.9679747, 6.266667, 7.3333335),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 3.6666667, 4.6916666, 5.937246, 6.603912, 6.9256225, 7.863699, 7.9039116, 8.870579, 9.634642, 10.933334, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector3(0, 3.725287e-08, 0), Vector3(0, -0.26754433, 0), Vector3(0, -0.45764008, 0), Vector3(0, -0.45764008, 0), Vector3(0, -0.93079525, 0), Vector3(0, -2.0799594, 0), Vector3(0, -1.7549759, 0), Vector3(0, -2.0099893, 0), Vector3(-0.49522585, -2.0053587, -0.018316396), Vector3(0, -2.0099893, 0), Vector3(0, -2.0099893, 0)]
+"values": [Vector3(0, 3.725287e-08, 0), Vector3(0, 3.725287e-08, 0), Vector3(0, -0.26754433, 0), Vector3(0, -0.45764008, 0), Vector3(0, -0.45764008, 0), Vector3(0, -0.93079525, 0), Vector3(0, -2.0799594, 0), Vector3(0, -1.7549759, 0), Vector3(0, -2.0099893, 0), Vector3(-0.49522585, -2.0053587, -0.018316396), Vector3(0, -2.0099893, 0), Vector3(0, -2.0099893, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tfrt2"]
@@ -556,14 +538,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4674654, -0.0066245794, 1.
 [node name="Area_player" parent="Player" index="0" unique_id=194729936]
 collision_layer = 2
 
-[node name="SUCRE D\'ORGE" parent="Player/PereNOE12/rig_pere_noel/Skeleton3D/hand_ik_L" parent_id_path=PackedInt32Array(455204934, 1459793904, 940963324) index="0" unique_id=1031169746]
+[node name="SUCRE D\'ORGE" parent="Player/PereNOE12/rig_pere_noel/Skeleton3D/hand_ik_L" parent_id_path=PackedInt32Array(455204934, 1459793904, 1077950226) index="0" unique_id=564873004]
 transform = Transform3D(0.5439929, -1.4696133, 0.9641915, 1.7186825, 0.233324, -0.6140425, 0.36818507, 1.0821985, 1.4417499, -0.015475821, 0.13705221, 0.061650027)
-
-[node name="AnimationPlayer5" type="AnimationPlayer" parent="Player/PereNOE12" parent_id_path=PackedInt32Array(455204934, 1459793904) index="5" unique_id=530533393]
-libraries/ = SubResource("AnimationLibrary_xcs85")
-
-[node name="AnimationPlayer6" type="AnimationPlayer" parent="Player/PereNOE12" parent_id_path=PackedInt32Array(455204934, 1459793904) index="6" unique_id=515040184]
-libraries/ = SubResource("AnimationLibrary_xcs85")
 
 [node name="Boss" parent="." unique_id=1155427576 instance=ExtResource("16_md046")]
 transform = Transform3D(-2.1175168, 0, -1.3289553, 0, 2.5000005, 0, 1.3289553, 0, -2.1175168, 1.7889342, 0, 1.8667135)
@@ -579,26 +555,26 @@ transform = Transform3D(-1.2619889, -0.05823444, -0.8086982, 0.031877577, 1.4914
 libraries/ = SubResource("AnimationLibrary_6ag6h")
 autoplay = &"poney_deplacement"
 
-[node name="Jouet-humain" parent="." unique_id=1504966411 instance=ExtResource("9_j5tiy")]
+[node name="Bonhomme" parent="." unique_id=1504966411 instance=ExtResource("9_j5tiy")]
 transform = Transform3D(-1.3529276, 0, -0.6477553, 0, 1.5, 0, 0.6477553, 0, -1.3529276, 2.4726026, 0, 1.6631756)
 
-[node name="Area_bonhomme" parent="Jouet-humain" index="0" unique_id=787066819]
+[node name="Area_bonhomme" parent="Bonhomme" index="0" unique_id=787066819]
 collision_layer = 0
 
-[node name="AnimationPlayer" parent="Jouet-humain/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=293673598]
+[node name="AnimationPlayer" parent="Bonhomme/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=293673598]
 autoplay = &"rig_bonhomme_marche"
 
-[node name="AnimationPlayer_bonhomme" type="AnimationPlayer" parent="Jouet-humain" unique_id=428309464]
+[node name="AnimationPlayer_bonhomme" type="AnimationPlayer" parent="Bonhomme" unique_id=428309464]
 libraries/ = SubResource("AnimationLibrary_7j1n4")
 autoplay = &"bonhomme_deplacement"
 
-[node name="Mr_patate" parent="." unique_id=905935729 instance=ExtResource("13_ge2ro")]
+[node name="Patate" parent="." unique_id=905935729 instance=ExtResource("13_ge2ro")]
 transform = Transform3D(-1.2634796, 0, -0.8084681, 0, 1.4999999, 0, 0.8084681, 0, -1.2634796, 2.963092, 0, 1.3572721)
 
-[node name="corps_001" parent="Mr_patate/MR_PATATE_05/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(905935729, 2092881490, 1017234356) index="0" unique_id=962826763]
+[node name="corps_001" parent="Patate/MR_PATATE_05/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(905935729, 2092881490, 1017234356) index="0" unique_id=962826763]
 layers = 32
 
-[node name="AnimationPlayer_patate" type="AnimationPlayer" parent="Mr_patate" unique_id=79695755]
+[node name="AnimationPlayer_patate" type="AnimationPlayer" parent="Patate" unique_id=79695755]
 libraries/ = SubResource("AnimationLibrary_bn014")
 autoplay = &"mr_patate_deplacement"
 
@@ -619,13 +595,24 @@ libraries/ = SubResource("AnimationLibrary_y1a27")
 autoplay = &"deplacement_helico"
 
 [connection signal="body_entered" from="Player/Area_player" to="Boss" method="_on_area_player_body_entered"]
+[connection signal="body_entered" from="Player/Area_player" to="Poney" method="_on_area_player_body_entered"]
+[connection signal="body_entered" from="Player/Area_player" to="Bonhomme" method="_on_area_player_body_entered"]
+[connection signal="body_entered" from="Player/Area_player" to="Patate" method="_on_area_player_body_entered"]
+[connection signal="body_entered" from="Player/Area_player" to="Voiture" method="_on_area_player_body_entered"]
+[connection signal="body_entered" from="Player/Area_player" to="Helico" method="_on_area_player_body_entered"]
+[connection signal="body_exited" from="Player/Area_player" to="Boss" method="_on_area_player_body_exited"]
+[connection signal="body_exited" from="Player/Area_player" to="Poney" method="_on_area_player_body_exited"]
+[connection signal="body_exited" from="Player/Area_player" to="Bonhomme" method="_on_area_player_body_exited"]
+[connection signal="body_exited" from="Player/Area_player" to="Patate" method="_on_area_player_body_exited"]
+[connection signal="body_exited" from="Player/Area_player" to="Voiture" method="_on_area_player_body_exited"]
+[connection signal="body_exited" from="Player/Area_player" to="Helico" method="_on_area_player_body_exited"]
 [connection signal="body_entered" from="Boss/Area_boss" to="Player" method="_on_area_boss_body_entered"]
+[connection signal="body_exited" from="Boss/Area_boss" to="Player" method="_on_area_boss_body_exited"]
 [connection signal="body_entered" from="Poney/Area_poney" to="Player" method="_on_area_poney_body_entered"]
-[connection signal="body_exited" from="Poney/Area_poney" to="Player" method="_on_area_poney_body_exited"]
-[connection signal="body_entered" from="Jouet-humain/Area_bonhomme" to="Player" method="_on_area_bonhomme_body_entered"]
-[connection signal="body_exited" from="Jouet-humain/Area_bonhomme" to="Player" method="_on_area_bonhomme_body_exited"]
-[connection signal="body_entered" from="Mr_patate/Area_patate" to="Player" method="_on_area_patate_body_entered"]
-[connection signal="body_exited" from="Mr_patate/Area_patate" to="Player" method="_on_area_patate_body_exited"]
+[connection signal="body_entered" from="Bonhomme/Area_bonhomme" to="Player" method="_on_area_bonhomme_body_entered"]
+[connection signal="body_exited" from="Bonhomme/Area_bonhomme" to="Player" method="_on_area_bonhomme_body_exited"]
+[connection signal="body_entered" from="Patate/Area_patate" to="Player" method="_on_area_patate_body_entered"]
+[connection signal="body_exited" from="Patate/Area_patate" to="Player" method="_on_area_patate_body_exited"]
 [connection signal="body_entered" from="Voiture/Area_voiture" to="Player" method="_on_area_voiture_body_entered"]
 [connection signal="body_exited" from="Voiture/Area_voiture" to="Player" method="_on_area_voiture_body_exited"]
 [connection signal="body_entered" from="Helico/Area3D" to="Player" method="_on_area_3d_body_entered"]
@@ -647,10 +634,10 @@ autoplay = &"deplacement_helico"
 [editable path="Boss/ourson"]
 [editable path="Poney"]
 [editable path="Poney/poney_07"]
-[editable path="Jouet-humain"]
-[editable path="Jouet-humain/jouet_humain_04"]
-[editable path="Mr_patate"]
-[editable path="Mr_patate/MR_PATATE_05"]
+[editable path="Bonhomme"]
+[editable path="Bonhomme/jouet_humain_04"]
+[editable path="Patate"]
+[editable path="Patate/MR_PATATE_05"]
 [editable path="Voiture"]
 [editable path="Voiture/Voiture_03"]
 [editable path="Helico"]

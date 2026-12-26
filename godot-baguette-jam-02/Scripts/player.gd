@@ -2,7 +2,7 @@ extends CharacterBody3D
 
 @export var mouse_sensitivity := 0.002
 
-@onready var count = get_parent().get_node("Television/Label3D") as Label3D
+@onready var tele = get_parent().get_node("Television")
 
 @onready var boss = get_parent().get_node("Boss")
 
@@ -16,12 +16,10 @@ extends CharacterBody3D
 @onready var anim_attaque: AnimationPlayer = $PereNOE12/AnimationPlayer5
 @onready var anim_sucredorge: AnimationPlayer = $PereNOE12/AnimationPlayer6
 
-var score = 0
-
 var speed = 5.0
 const JUMP_VELOCITY = 4.5
 
-var player_near: bool = false
+var player_near_boss : bool = false
 var player_near_toy: bool = false
 
 var toy = ""
@@ -30,8 +28,6 @@ func _ready() -> void:
 	
 	# Gestion des mouvements de la souris
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	score = 0
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
@@ -83,35 +79,28 @@ func _physics_process(_delta: float) -> void:
 		anim.pause()
 
 	# Lancement de l'animation de combat avec la touhe B
-	if (Input.is_action_pressed("Attack") and player_near == true):
-		anim_combat.play("rig_pere_noel_combat_debut")
-		anim_sucredorge.play("sucre_orge_aggrandissement")
-		anim_attaque.play("rig_pere_noel_attaque")
+	if (Input.is_action_just_pressed("Attack1") and player_near_boss == true):
 		var target_pos := Vector3(boss.global_position.x, boss.global_position.y, boss.global_position.z)
-		look_at(target_pos, Vector3.UP)	
+		look_at(-target_pos, Vector3.UP)
+		velocity.x = 0
+		velocity.z = 0
+		Player.global_rotation.y = deg_to_rad(90)	
+		anim_combat.play("rig_pere_noel_combat_debut")
+		anim_sucredorge.play("sucre_orge_aggrandissement")		
+		
+	if (Input.is_action_just_pressed("Attack2")):
+		var target_pos := Vector3(boss.global_position.x, boss.global_position.y, boss.global_position.z)
+		look_at(-target_pos, Vector3.UP)
+		velocity.x = 0
+		velocity.z = 0
+		Player.global_rotation.y = deg_to_rad(90)	
+		anim_attaque.play("rig_pere_noel_attaque")
 	
 	# Immobilisation des jouets avec	la touche J
 	if (Input.is_action_just_pressed("Stop") and player_near_toy == true):
 		$PereNOE12.rotation.y = deg_to_rad(0)
 		anim2.play("rig_pere_noel_baisse")
-		
-		match toy :
-			"poney" :
-				score += 1
-				count.text += "\n1 poney\n"
-			"bonhomme" :
-				score += 2
-				count.text += "\n1 bonhomme\n"
-			"patate" :
-				score += 3
-				count.text += "\n1 mr Patate\n"
-			"voiture" :
-				score += 4
-				count.text += "\n1 voiture\n"
-			"helico" :
-				score += 5
-				count.text += "\n1 hélico\n"		
-		count.text += str(score)
+
 	move_and_slide()
 
 # Gestion entrée dans l'Area3D des jouets
@@ -135,10 +124,10 @@ func _on_area_voiture_body_entered(body: Node3D) -> void:
 		player_near_toy = true
 		toy = "voiture"
 
+# collision Area helico
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if(body.name=="Player"):
 		player_near_toy = true
-		toy = "helico"
 
 # Gestion sortie de l'area3D des jouets
 func _on_area_poney_body_exited(body: Node3D) -> void:
@@ -156,7 +145,8 @@ func _on_area_patate_body_exited(body: Node3D) -> void:
 func _on_area_voiture_body_exited(body: Node3D) -> void:
 	if(body.name=="Player"):
 		player_near_toy = false
-
+		
+# Gestion sortie collision hélico
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if(body.name=="Player"):
 		player_near_toy = false
@@ -164,4 +154,8 @@ func _on_area_3d_body_exited(body: Node3D) -> void:
 # Gestion collision boss
 func _on_area_boss_body_entered(body: Node3D) -> void:
 	if(body.name=="Player"):
-		player_near = true
+		player_near_boss = true
+
+func _on_area_boss_body_exited(body: Node3D) -> void:
+	if(body.name=="Player"):
+		player_near_boss = false

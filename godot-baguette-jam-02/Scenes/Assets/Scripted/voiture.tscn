@@ -6,7 +6,7 @@
 [ext_resource type="Animation" uid="uid://puyrusu5tpfm" path="res://Animations/roues_avant_tournent.anim" id="3_qc76s"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pe210"]
-size = Vector3(0.5154648, 0.6166171, 0.8944702)
+size = Vector3(0.5724697, 0.7337544, 0.8944702)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_6ed3k"]
 _data = {
@@ -24,7 +24,7 @@ collision_layer = 64
 collision_mask = 191
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_voiture" unique_id=1711809563]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.002216339, 0.29578996, -0.35961914)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0047597885, 0.30965006, -0.35961914)
 shape = SubResource("BoxShape3D_pe210")
 
 [node name="Voiture_03" parent="." unique_id=1560113986 instance=ExtResource("1_wkim8")]
@@ -48,7 +48,7 @@ libraries/ = SubResource("AnimationLibrary_6ed3k")
 autoplay = &"roues_arrieres_tournent"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1561561050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008071899, 0.2953474, -0.35653687)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.008071899, 0.31584495, -0.35653687)
 shape = SubResource("BoxShape3D_pe210")
 
 [editable path="Voiture_03"]

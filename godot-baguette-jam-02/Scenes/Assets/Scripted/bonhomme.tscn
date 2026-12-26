@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://k58ej8q2uyp4"]
 
-[ext_resource type="Script" uid="uid://dkr3fmdsvnb65" path="res://Scripts/jouet_humain.gd" id="1_0jedr"]
+[ext_resource type="Script" uid="uid://dkr3fmdsvnb65" path="res://Scripts/bonhomme.gd" id="1_0jedr"]
 [ext_resource type="PackedScene" uid="uid://5dcjjbj3tig2" path="res://Modeles/Jouets/jouet_humain_04.glb" id="1_63ggd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pe210"]
 radius = 0.075683594
 height = 0.47460318
 
-[node name="Jouet-humain" type="CharacterBody3D" unique_id=1504966411]
+[node name="Bonhomme" type="CharacterBody3D" unique_id=1504966411]
 collision_layer = 16
 collision_mask = 239
 script = ExtResource("1_0jedr")

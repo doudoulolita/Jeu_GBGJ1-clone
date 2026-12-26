@@ -1,21 +1,31 @@
 extends CharacterBody3D
 
 @onready var player = get_parent().get_node("Player")
+@onready var tele = get_parent().get_node("Television")
 
 @onready var anim_voiture: AnimationPlayer = $AnimationPlayer_voiture
+@onready var anim_voiture_AV : AnimationPlayer = $Voiture_03/AnimationPlayer
+@onready var anim_voiture_AR : AnimationPlayer = $Voiture_03/AnimationPlayerAR
+
+var player_near_voiture: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
-
+	anim_voiture.play("Voiture_deplacement")
+	anim_voiture_AV.play("roues_avant_tournent")
+	anim_voiture_AR.play("roues_arrieres_tournent")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:	
-	# Lance les animations selon le score.
-	if(player.score==0):
-		print(player.score)
-		anim_voiture.play("Voiture_deplacement")
-		
-	else:
-		if(player.score == 4):
-			anim_voiture.pause()
+	if (Input.is_action_just_pressed("Stop") and player_near_voiture == true):
+		anim_voiture.pause()
+		anim_voiture_AV.pause()
+		anim_voiture_AR.pause()
+
+func _on_area_player_body_entered(body: Node3D) -> void:
+		if(body.name=="Voiture"):
+			player_near_voiture = true
+
+func _on_area_player_body_exited(body: Node3D) -> void:
+	if(body.name=="Voiture"):
+		player_near_voiture = false

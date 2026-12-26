@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://tos553b33mdv"]
 
+[ext_resource type="Script" uid="uid://sdtcpu1cjhch" path="res://Scripts/television.gd" id="1_gsfox"]
 [ext_resource type="PackedScene" uid="uid://ccgu2porqs4ne" path="res://Modeles/Meubles/television.glb" id="1_xfdjj"]
 [ext_resource type="PackedScene" uid="uid://b56gvdh4l730o" path="res://Modeles/Meubles/television-colonly.glb" id="2_35cqy"]
 
 [node name="Television" type="Node3D" unique_id=893040426]
+script = ExtResource("1_gsfox")
 
 [node name="television2" parent="." unique_id=1011766157 instance=ExtResource("1_xfdjj")]
 
 [node name="television-colonly2" parent="." unique_id=1725916657 instance=ExtResource("2_35cqy")]
 
-[node name="television" parent="television-colonly2" index="0" unique_id=12602813]
+[node name="television" parent="television-colonly2" index="0" unique_id=100182896]
 collision_mask = 254
 
 [node name="Label3D" type="Label3D" parent="." unique_id=432814279]

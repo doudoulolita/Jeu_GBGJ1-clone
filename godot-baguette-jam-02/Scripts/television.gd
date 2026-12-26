@@ -1,0 +1,45 @@
+extends Node3D
+
+@onready var count = get_parent().get_node("Television/Label3D") as Label3D
+
+@onready var player = get_parent().get_node("Player")
+
+@onready var  poney = get_parent().get_node("Poney")
+@onready var  bonhomme = get_parent().get_node("Bonhomme")
+@onready var  patate = get_parent().get_node("Patate")
+@onready var  voiture = get_parent().get_node("Voiture")
+@onready var  helico = get_parent().get_node("Helico")
+
+var score = 0
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	count.text = ""
+	score = 0
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	if (Input.is_action_just_pressed("Stop") and poney.player_near_poney == true):
+		score += 1
+		count.text = str(score)
+		count.text += "\n1 poney \n"
+			
+	if (Input.is_action_just_pressed("Stop") and bonhomme.player_near_bonhomme == true):
+		score += 2
+		count.text = str(score)
+		count.text += "\n1 bonhomme \n"		
+
+	if (Input.is_action_just_pressed("Stop") and patate.player_near_patate == true):
+		score += 3
+		count.text = str(score)
+		count.text += "\n1 mr Patate \n"		
+		
+	if (Input.is_action_just_pressed("Stop") and voiture.player_near_voiture == true):
+		score += 4
+		count.text = str(score)
+		count.text += "\n1 voiture \n"			
+		
+	if (Input.is_action_just_pressed("Stop") and helico.player_near_helico == true):
+		score += 5
+		count.text = str(score)
+		count.text += "\n1 helico \n"
