@@ -12,7 +12,9 @@ touche Espace pour le saut.
 
 Touche J pour immobiliser les jouets.
 
-Touche B pour préparer le combat avec le boss, V pour donner des coups de sucre d'orge.
+Touche B pour préparer le combat avec le boss, V pour donner des coups de sucre d'orge et enfin touche C pour connaître le résultat du combat.
+
+Le score s'affiche sur la télé.
 
 ![Capture jeu godot Baguette Game Jam avec Godot](images/capture_jeu.png)
 
