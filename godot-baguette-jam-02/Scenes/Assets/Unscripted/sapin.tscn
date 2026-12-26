@@ -3,14 +3,103 @@
 [ext_resource type="PackedScene" uid="uid://bfbwkmc7kwxy6" path="res://Modeles/Meubles/sapin.glb" id="1_afd6y"]
 [ext_resource type="PackedScene" uid="uid://bko2bejrt12p6" path="res://Modeles/Meubles/sapin-colonly.glb" id="1_ec4eg"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_pe210"]
+radius = 0.08
+height = 0.16
+radial_segments = 16
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mr1e5"]
+albedo_color = Color(1, 0.24705882, 0.27058825, 1)
+metallic = 0.35
+metallic_specular = 0.61
+roughness = 0.38
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pe210"]
+top_radius = 0.015
+bottom_radius = 0.015
+height = 0.06
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cqewt"]
+albedo_color = Color(0.84705883, 0.69803923, 0, 1)
+metallic = 0.49
+metallic_specular = 0.6
+roughness = 0.06
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q6odg"]
+albedo_color = Color(0, 0.6152617, 0.61570257, 1)
+metallic = 0.43
+roughness = 0.37
+
 [node name="Sapin" type="Node3D" unique_id=72151978]
 
 [node name="sapin2" parent="." unique_id=1014120050 instance=ExtResource("1_afd6y")]
 
 [node name="sapin-colonly2" parent="." unique_id=417048122 instance=ExtResource("1_ec4eg")]
 
-[node name="sapin" parent="sapin-colonly2" index="0" unique_id=469932523]
+[node name="sapin" parent="sapin-colonly2" index="0" unique_id=688689975]
 collision_mask = 254
+
+[node name="Boule_Noel_rouge" type="MeshInstance3D" parent="." unique_id=1157579193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.40551752, 0.6190957, -0.29455313)
+mesh = SubResource("SphereMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_mr1e5")
+
+[node name="Haut_boule_noel" type="MeshInstance3D" parent="Boule_Noel_rouge" unique_id=348813615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09100491, 0)
+mesh = SubResource("CylinderMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_cqewt")
+
+[node name="Boule_Noel_rouge2" type="MeshInstance3D" parent="." unique_id=297695296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18235105, 1.309203, -0.24379331)
+mesh = SubResource("SphereMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_mr1e5")
+
+[node name="Haut_boule_noel" type="MeshInstance3D" parent="Boule_Noel_rouge2" unique_id=1525020115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09100491, 0)
+mesh = SubResource("CylinderMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_cqewt")
+
+[node name="Boule_Noel_rouge3" type="MeshInstance3D" parent="." unique_id=2084400897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22760707, 1.309203, 0.13942826)
+mesh = SubResource("SphereMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_mr1e5")
+
+[node name="Haut_boule_noel" type="MeshInstance3D" parent="Boule_Noel_rouge3" unique_id=1331263202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09100491, 0)
+mesh = SubResource("CylinderMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_cqewt")
+
+[node name="Boule_Noel_bleue" type="MeshInstance3D" parent="." unique_id=2063261590]
+transform = Transform3D(0.9991331, 0.041629344, -7.5785926e-11, -0.041629344, 0.9991331, -3.6393528e-09, -7.5785926e-11, 3.6393528e-09, 1, -0.055064023, 1.0169929, -0.39722043)
+mesh = SubResource("SphereMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_q6odg")
+
+[node name="Haut_boule_noel" type="MeshInstance3D" parent="Boule_Noel_bleue" unique_id=1922565832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09100491, 0)
+mesh = SubResource("CylinderMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_cqewt")
+
+[node name="Boule_Noel_bleue2" type="MeshInstance3D" parent="." unique_id=1712354605]
+transform = Transform3D(0.9991331, 0.041629344, -7.5785926e-11, -0.041629344, 0.9991331, -3.6393528e-09, -7.5785926e-11, 3.6393528e-09, 1, 0.31033322, 0.47335315, -0.41950065)
+mesh = SubResource("SphereMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_q6odg")
+
+[node name="Haut_boule_noel" type="MeshInstance3D" parent="Boule_Noel_bleue2" unique_id=1826552982]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09100491, 0)
+mesh = SubResource("CylinderMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_cqewt")
+
+[node name="Boule_Noel_bleue3" type="MeshInstance3D" parent="." unique_id=520319131]
+transform = Transform3D(0.9991331, 0.041629344, -7.5785926e-11, -0.041629344, 0.9991331, -3.6393528e-09, -7.5785926e-11, 3.6393528e-09, 1, -0.2956919, 0.6337715, 0.3825912)
+mesh = SubResource("SphereMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_q6odg")
+
+[node name="Haut_boule_noel" type="MeshInstance3D" parent="Boule_Noel_bleue3" unique_id=1777801567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09100491, 0)
+mesh = SubResource("CylinderMesh_pe210")
+surface_material_override/0 = SubResource("StandardMaterial3D_cqewt")
 
 [editable path="sapin2"]
 [editable path="sapin-colonly2"]
