@@ -25,17 +25,12 @@ extends CharacterBody3D
 var speed = 5.0
 const JUMP_VELOCITY = 4.5
 
-var player_near_boss : bool = false
-
 var toy = ""
 
 var coups_donnes = 0
-var player_debut_combat : bool = false
-var player_combat_boss : bool = false
-var player_fin_combat : bool = false
+var etape_combat = 0
 
 func _ready() -> void:
-	
 	# Gestion des mouvements de la souris
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -97,22 +92,21 @@ func _physics_process(_delta: float) -> void:
 		Player.global_rotation.y = deg_to_rad(90)	
 		anim_combat.play("rig_pere_noel_combat_debut")
 		anim_sucredorge.play("sucre_orge_aggrandissement")	
-		player_debut_combat = true
+		etape_combat = 1
 		return
 		
-	if (Input.is_action_just_pressed("Attack2") and player_debut_combat == true):
-		var target_pos := Vector3(boss.global_position.x, boss.global_position.y, boss.global_position.z)
-		look_at(-target_pos, Vector3.UP)
-		velocity.x = 0
-		velocity.z = 0
-		Player.global_rotation.y = deg_to_rad(90)	
-		anim_attaque.play("rig_pere_noel_attaque")
-		coups_donnes +=1
-		print("coups père Noel = "+ str(coups_donnes))	
-		player_combat_boss = true
-		return
-		
-	if(Input.is_action_just_pressed("Fin_combat") and player_combat_boss == true):
+	if (etape_combat == 1):
+			if (Input.is_action_just_pressed("Attack2")):
+				var target_pos := Vector3(boss.global_position.x, boss.global_position.y, boss.global_position.z)
+				look_at(-target_pos, Vector3.UP)
+				velocity.x = 0
+				velocity.z = 0
+				Player.global_rotation.y = deg_to_rad(90)	
+				anim_attaque.play("rig_pere_noel_attaque")	
+				coups_donnes +=1
+				return	
+				
+	if(Input.is_action_just_pressed("Fin_combat") and coups_donnes > 0):
 		if(coups_donnes > boss.coups_boss):
 			anim_attaque.play("rig_pere_noel_victoire")
 		elif(coups_donnes < boss.coups_boss):
@@ -121,19 +115,18 @@ func _physics_process(_delta: float) -> void:
 			anim_attaque.play("rig_pere_noel_defaite")
 		elif(coups_donnes == boss.coups_boss):
 			anim_attaque.play("rig_pere_noel_victoire")
-		player_fin_combat= true
-		return
+		etape_combat = 3
 		
-	if(player_fin_combat== true):	
-		if(coups_donnes < boss.coups_boss):
-			Player.global_rotation.y = deg_to_rad(90)
-			Player.global_rotation.x = deg_to_rad(0)
-			Player.global_rotation.z = deg_to_rad(0)
-			speed = 0
-			anim.pause()
-			velocity = Vector3(0,0,0)
-		else :
-			speed = 5.0
+		if(etape_combat == 3):	
+			if(coups_donnes < boss.coups_boss):
+				Player.global_rotation.x = deg_to_rad(0)
+				Player.global_rotation.y = deg_to_rad(90)
+				Player.global_rotation.z = deg_to_rad(0)
+				speed = 0
+				anim.pause()
+				velocity = Vector3(0,0,0)
+			else :
+				speed = 5.0
 
 	# Immobilisation des jouets avec	la touche J
 	if (Input.is_action_just_pressed("Stop") and (bonhomme.player_near == true || poney.player_near == true || patate.player_near || voiture.player_near || helico.player_near == true)):

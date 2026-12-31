@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var player = get_parent().get_node("Player")
 @onready var tele = get_parent().get_node("Television")
+@onready var fenetre = get_parent().get_node("Fenetre")
 
 @onready var deplace_bonhomme: AnimationPlayer = $AnimationPlayer_bonhomme
 @onready var anim_bonhomme: AnimationPlayer = $jouet_humain_04/AnimationPlayer
@@ -20,11 +21,16 @@ func _process(_delta: float) -> void:
 		anim_bonhomme.pause()
 
 func _on_area_player_body_entered(body: Node3D) -> void:
-	if(body.name == "Bonhomme"):
+	if(body.name=="Bonhomme"):
+		print("bonhomme 2")
 		player_near = true
-		return
+		return		
+		
+func _on_area_3d_fenetre_body_entered(body: Node3D) -> void:
+	if(body.name=="Bonhomme"):
+		fenetre.window_near = true
 
-func _on_area_player_body_exited(body: Node3D) -> void:
-	if(body.name == "Bonhomme"):
-		player_near = false
-		return
+
+func _on_area_3d_fenetre_body_exited(body: Node3D) -> void:
+	if(body.name =="Bonhomme"):
+		fenetre.window_near = false

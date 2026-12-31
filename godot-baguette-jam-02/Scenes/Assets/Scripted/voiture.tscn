@@ -11,8 +11,8 @@ _data = {
 &"roues_avant_tournent": ExtResource("3_qc76s")
 }
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_pe210"]
-size = Vector3(0.44468564, 0.87431204, 0.8944702)
+[sub_resource type="BoxShape3D" id="BoxShape3D_mr1e5"]
+size = Vector3(0.3998413, 0.86083984, 0.8162842)
 
 [node name="Voiture" type="CharacterBody3D" unique_id=583467997]
 collision_layer = 64
@@ -20,6 +20,7 @@ collision_mask = 191
 script = ExtResource("1_qc76s")
 
 [node name="Voiture_03" parent="." unique_id=1560113986 instance=ExtResource("1_wkim8")]
+transform = Transform3D(-0.99996704, 0, -0.008119645, 0, 1, 0, 0.008119645, 0, -0.99996704, 0.023141347, 0, -0.35106945)
 
 [node name="habitacle_voiture" parent="Voiture_03" index="0" unique_id=1108912673]
 layers = 64
@@ -39,8 +40,8 @@ autoplay = &"roues_arrieres_tournent"
 libraries/ = SubResource("AnimationLibrary_6ed3k")
 autoplay = &"roues_arrieres_tournent"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1561561050]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0039376356, 0.43471354, -0.357)
-shape = SubResource("BoxShape3D_pe210")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2073867176]
+transform = Transform3D(-0.99996704, 0, -0.008119645, 0, 1, 0, 0.008119645, 0, -0.99996704, 0.0014253035, 0.42651367, 9.395182e-05)
+shape = SubResource("BoxShape3D_mr1e5")
 
 [editable path="Voiture_03"]

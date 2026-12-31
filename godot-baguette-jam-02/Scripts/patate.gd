@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var player = get_parent().get_node("Player")
 @onready var tele = get_parent().get_node("Television")
+@onready var fenetre = get_parent().get_node("Fenetre")
 
 @onready var deplace_patate: AnimationPlayer = $AnimationPlayer_patate
 @onready var anim_patate: AnimationPlayer = $MR_PATATE_05/AnimationPlayer
@@ -20,11 +21,20 @@ func _process(_delta: float) -> void:
 		anim_patate.pause()
 
 func _on_area_player_body_entered(body: Node3D) -> void:
-		if(body.name=="Patate"):
-			player_near = true
-			return
+	if(body.name=="Patate"):
+		player_near = true
+		return
 
 func _on_area_player_body_exited(body: Node3D) -> void:
 	if(body.name=="Patate"):
 		player_near = false
 		return
+
+func _on_area_3d_fenetre_body_entered(body: Node3D) -> void:
+	if(body.name=="Patate"):	
+		fenetre.window_near = true
+
+
+func _on_area_3d_fenetre_body_exited(body: Node3D) -> void:
+	if(body.name=="Patate"):	
+		fenetre.window_near = false

@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var player = get_parent().get_node("Player")
 @onready var tele = get_parent().get_node("Television")
+@onready var fenetre = get_parent().get_node("Fenetre")
 
 @onready var anim_voiture: AnimationPlayer = $AnimationPlayer_voiture
 @onready var anim_voiture_AV : AnimationPlayer = $Voiture_03/AnimationPlayer
@@ -23,11 +24,13 @@ func _process(_delta: float) -> void:
 		anim_voiture_AR.pause()
 
 func _on_area_player_body_entered(body: Node3D) -> void:
-		if(body.name=="Voiture"):
-			player_near = true
-			return
+	print("voiture 1")
+	if(body.name == "Voiture"):
+		print("voiture 2")
+		player_near = true
+		return
 
 func _on_area_player_body_exited(body: Node3D) -> void:
-	if(body.name=="Voiture"):
+	if(body.name == "Voiture"):
 		player_near = false
 		return

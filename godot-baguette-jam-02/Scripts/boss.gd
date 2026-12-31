@@ -11,14 +11,13 @@ extends CharacterBody3D
 var coups_boss_random = RandomNumberGenerator.new()
 var coups_boss = coups_boss_random.randi_range(0, 10)
 
-var player_near_boss = true
+var player_near_boss : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$ourson.global_rotation.y = deg_to_rad(0)	
 	deplace_boss.play("deplacement_boss")
 	anim_boss.play("nounours_marche")
-	player.player_combat_boss = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -34,45 +33,36 @@ func _process(_delta: float) -> void:
 		anim_boss.pause()
 		attaque_boss.play("nounours_combat")
 		
-	elif (Input.is_action_just_pressed("Attack2") and player.player_combat_boss == true):
+	elif (Input.is_action_just_pressed("Attack2") and player.coups_donnes > 0):
 		var target_player := Vector3(player.global_position.x, player.global_position.y, player.global_position.z)
 		look_at(target_player, Vector3.UP)
 		$ourson.global_rotation.y = deg_to_rad(-90)	
 		deplace_boss.pause()
-
 		attaque_boss.play("nounours_combat")
 		
-	elif(Input.is_action_just_pressed("Fin_combat") and player.player_fin_combat == true):
+	elif(Input.is_action_just_pressed("Fin_combat") and player.etape_combat == 3):
 		var target_player := Vector3(player.global_position.x, player.global_position.y, player.global_position.z)
 		look_at(target_player, Vector3.UP)
 		$ourson.global_rotation.y = deg_to_rad(-90)	
-		deplace_boss.pause()	
-		
-		print("coups boss = " + str(coups_boss))			
+		deplace_boss.pause()			
 		anim_boss.pause()
-		if(player.coups_donnes < coups_boss):
+		
+		if player.coups_donnes < coups_boss || player.coups_donnes == coups_boss:
 			fin_combat_boss.play("nounours_victoire")
-		elif(player.coups_donnes > coups_boss):
+		elif player.coups_donnes > coups_boss || player.coups_donnes == 0 and coups_boss== 0:
 			fin_combat_boss.play("nounours_defaite")
-		elif(player.coups_donnes == 0 and coups_boss== 0):
-			fin_combat_boss.play("nounours_defaite")
-		elif(player.coups_donnes == coups_boss):
-			fin_combat_boss.play("nounours_victoire")	
 			
-	if(player.player_fin_combat == true):	
+	elif(player.etape_combat == 3):	
 		if(player.coups_donnes > coups_boss):
 			deplace_boss.pause()	
 			anim_boss.pause()	
 		else :
 			deplace_boss.play("deplacement_boss")
 			anim_boss.play("nounours_marche")		
-			
 
 func _on_area_player_body_entered(body: Node3D) -> void:
 	if(body.name == "Boss"):
 		player_near_boss = true
-		if (Input.is_action_just_pressed("Attack1")):
-			player.player_debut_combat = true
 		return
 	else :
 		$ourson.global_rotation.y = deg_to_rad(0)	
@@ -81,7 +71,7 @@ func _on_area_player_body_entered(body: Node3D) -> void:
 
 func _on_area_player_body_exited(body: Node3D) -> void:
 	if(body.name == "Boss"):
-		if(player.player_fin_combat == true):
+		if(player.etape_combat == 3):
 			if(player.coups_donnes > coups_boss):
 				deplace_boss.pause()	
 				anim_boss.pause()

@@ -17,47 +17,43 @@ var score = 0
 func _ready() -> void:
 	count.text = ""
 	score = 0
+	#player.etape_combat = 0
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	# scores affichés en fonction du jouet
-	if (Input.is_action_just_pressed("Stop") and poney.player_near == true):
-		score += 1
-		count.text = str(score)
-		count.text += "\n1 poney \n"
+	var Jouets_dic = {
+		"poney" : poney.player_near,
+		"bonhomme" : bonhomme.player_near,
+		"mr patate" : patate.player_near,
+		"voiture" : voiture.player_near,
+		"helico" : helico.player_near
+	}	
 
-			
-	if (Input.is_action_just_pressed("Stop") and bonhomme.player_near == true):
-		score += 2
-		count.text = str(score)
-		count.text += "\n1 bonhomme \n"		
-
-	if (Input.is_action_just_pressed("Stop") and patate.player_near == true):
-		score += 3
-		count.text = str(score)
-		count.text += "\n1 mr Patate \n"		
-		
-	if (Input.is_action_just_pressed("Stop") and voiture.player_near == true):
-		score += 4
-		count.text = str(score)
-		count.text += "\n1 voiture \n"			
-		
-	if (Input.is_action_just_pressed("Stop") and helico.player_near == true):
-		score += 5
-		count.text = str(score)
-		count.text += "\n1 helico \n"	
+	for key in Jouets_dic.keys() :
+		var value = Jouets_dic[key]
+		if (Input.is_action_just_pressed("Stop") and value == true):
+			score += 1
+			count.text = str(score)
+			count.text += "\n1 " + key + "\n"
 	
 	# scores affichés en fonction descoups donnés pendant le combat
-	if (player.player_combat_boss == true):	
-		count.text = "coups père Noel = "+ str(player.coups_donnes)
-		count.text += " \ncoups boss = " + str(boss.coups_boss)
+	if (player.coups_donnes > 0):
+		count.text = "coups père Noel = "+ str(player.coups_donnes)	
 
-	if(player.player_fin_combat == true):
+	if(player.etape_combat == 3):
 		if(player.coups_donnes > boss.coups_boss):
-			count.text = "Gagné !"
+			count.text = "Gagné !" 
+			affiche_score()
 		elif(player.coups_donnes < boss.coups_boss):
 			count.text = "Perdu !"
+			affiche_score()
 		elif(player.coups_donnes == 0 and boss.coups_boss== 0):
 			count.text = "Combat nul !"
+			affiche_score()
 		elif(player.coups_donnes == boss.coups_boss):
 			count.text = "Ex-aequo !"
+			affiche_score()
+
+func affiche_score():
+	count.text += "\ncoups père Noel = "+ str(player.coups_donnes) + " \ncoups boss = " + str(boss.coups_boss)

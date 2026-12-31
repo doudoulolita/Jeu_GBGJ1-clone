@@ -2,6 +2,7 @@ extends CharacterBody3D
 
 @onready var player = get_parent().get_node("Player")
 @onready var tele = get_parent().get_node("Television")
+@onready var fenetre = get_parent().get_node("Fenetre")
 
 @onready var deplace_helico: AnimationPlayer = $AnimationPlayer_helico
 @onready var anim_helico_ailes: AnimationPlayer = $helico_03/AnimationPlayer
