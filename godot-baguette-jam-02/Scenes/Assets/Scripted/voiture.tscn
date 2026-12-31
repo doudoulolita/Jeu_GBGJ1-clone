@@ -41,7 +41,7 @@ libraries/ = SubResource("AnimationLibrary_6ed3k")
 autoplay = &"roues_arrieres_tournent"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2073867176]
-transform = Transform3D(-0.99996704, 0, -0.008119645, 0, 1, 0, 0.008119645, 0, -0.99996704, 0.0014253035, 0.42651367, 9.395182e-05)
+transform = Transform3D(-0.9857923, 0, -0.16796905, 0, 1, 0, 0.16796905, 0, -0.9857923, 0.0014253035, 0.42651367, 9.395182e-05)
 shape = SubResource("BoxShape3D_mr1e5")
 
 [editable path="Voiture_03"]
