@@ -911,7 +911,7 @@ autoplay = &"rig_bonhomme_marche"
 libraries/ = SubResource("AnimationLibrary_7j1n4")
 
 [node name="Patate" parent="." unique_id=905935729 instance=ExtResource("13_ge2ro")]
-transform = Transform3D(-1.2634796, 0, -0.80846804, 0, 1.4999998, 0, 0.80846804, 0, -1.2634796, 2.963092, 0, 1.3572721)
+transform = Transform3D(-1.2634796, 0, -0.8084681, 0, 1.4999998, 0, 0.8084681, 0, -1.2634796, 2.963092, 0, 1.3572721)
 
 [node name="corps_001" parent="Patate/MR_PATATE_05/Armature/Skeleton3D/Bone_001" parent_id_path=PackedInt32Array(905935729, 2092881490, 475837090) index="0" unique_id=2057213917]
 layers = 32
