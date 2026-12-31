@@ -18,6 +18,8 @@ Touche B pour préparer le combat avec le boss, V pour donner des coups de sucre
 
 Le score s'affiche sur la télé.
 
+Le jeu est en cours de développement, soyez indulgents !
+
 Jouable dans un navigateur sur https://doudoulolita.itch.io/cosy-team-project
 
 ![Capture jeu godot Baguette Game Jam avec Godot](images/capture_jeu.png)
