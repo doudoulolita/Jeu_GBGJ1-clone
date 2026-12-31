@@ -24,9 +24,7 @@ func _process(_delta: float) -> void:
 		anim_voiture_AR.pause()
 
 func _on_area_player_body_entered(body: Node3D) -> void:
-	print("voiture 1")
 	if(body.name == "Voiture"):
-		print("voiture 2")
 		player_near = true
 		return
 

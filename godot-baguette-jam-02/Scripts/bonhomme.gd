@@ -22,9 +22,14 @@ func _process(_delta: float) -> void:
 
 func _on_area_player_body_entered(body: Node3D) -> void:
 	if(body.name=="Bonhomme"):
-		print("bonhomme 2")
 		player_near = true
 		return		
+
+func _on_area_player_body_exited(body: Node3D) -> void:
+	if(body.name=="Bonhomme"):
+		player_near = false
+		return	
+		
 		
 func _on_area_3d_fenetre_body_entered(body: Node3D) -> void:
 	if(body.name=="Bonhomme"):

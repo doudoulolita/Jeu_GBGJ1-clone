@@ -130,13 +130,9 @@ func _physics_process(_delta: float) -> void:
 
 	# Immobilisation des jouets avec	la touche J
 	if (bonhomme.player_near == true || poney.player_near == true || patate.player_near == true || voiture.player_near == true || helico.player_near == true):
-		if (Input.is_action_just_pressed("Stop")):
+		if(Input.is_action_just_pressed("Stop")):
 			$pere_noel_13.rotation.y = deg_to_rad(0)
 			anim2.play("rig_pere_noel_baisse")
-		else :
-			anim2.pause()
-	elif (bonhomme.player_near == false and poney.player_near == false and patate.player_near == false and voiture.player_near == false and helico.player_near == false) : 	
-		anim2.pause()
-				 
+	 
 
 	move_and_slide()	
