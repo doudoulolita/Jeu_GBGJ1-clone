@@ -14,9 +14,8 @@
 [ext_resource type="Animation" uid="uid://cyvxylxh41jsg" path="res://Animations/sucre_orge_retrecit.anim" id="12_pqpkf"]
 [ext_resource type="Animation" uid="uid://dbksfieuy2vv6" path="res://Animations/sucre_orge_victoire.anim" id="13_mfifb"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_tqvmy"]
-radius = 0.426
-height = 1.6308289
+[sub_resource type="BoxShape3D" id="BoxShape3D_ri48u"]
+size = Vector3(1, 1.5889893, 0.6423645)
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_vels3"]
 _data = {
@@ -36,21 +35,25 @@ _data = {
 [sub_resource type="SphereShape3D" id="SphereShape3D_pe210"]
 radius = 0.3
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_mnxuo"]
+size = Vector3(1, 1.5922852, 0.73187256)
+
 [node name="Player" type="CharacterBody3D" unique_id=455204934]
 collision_layer = 2
 collision_mask = 253
 script = ExtResource("1_cvnsp")
 
 [node name="Area_player" type="Area3D" parent="." unique_id=194729936]
+collision_layer = 2
 collision_mask = 253
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_player" unique_id=1163544398]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8090335, 0)
-shape = SubResource("CapsuleShape3D_tqvmy")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.80079377, -0.050338745)
+shape = SubResource("BoxShape3D_ri48u")
 
 [node name="pere_noel_13" parent="." unique_id=1401965815 instance=ExtResource("2_evjty")]
 
-[node name="Skeleton3D" parent="pere_noel_13/rig_pere_noel" parent_id_path=PackedInt32Array(1401965815, 288381420) index="0" unique_id=1153221160]
+[node name="Skeleton3D" parent="pere_noel_13/rig_pere_noel" parent_id_path=PackedInt32Array(1401965815, 1012863296) index="0" unique_id=1026496640]
 bones/0/position = Vector3(0.16206102, 0.06851007, -0.10322312)
 bones/1/position = Vector3(0, -0.0027684793, 0.06367509)
 bones/8/rotation = Quaternion(0.98357296, 0.00017059469, -0.00092955, -0.18050918)
@@ -235,13 +238,17 @@ bones/221/position = Vector3(-0.41361725, 0.109002374, 0.89321285)
 bones/221/rotation = Quaternion(-0.2713527, 0.8855219, 0.11440816, 0.3593461)
 bones/221/scale = Vector3(1.0000001, 18.95629, 1.0000001)
 
-[node name="hand_ik_L" parent="pere_noel_13/rig_pere_noel/Skeleton3D" index="0" unique_id=472500879]
+[node name="hand_ik_L" parent="pere_noel_13/rig_pere_noel/Skeleton3D" index="0" unique_id=448379250]
 transform = Transform3D(-0.72150487, 0.20110022, -0.6625627, -0.34264424, -0.93521404, 0.08927106, -0.60168564, 0.2914328, 0.74366736, 0.46931306, 0.7261167, 0.00027279643)
 
-[node name="SUCRE D\'ORGE" parent="pere_noel_13/rig_pere_noel/Skeleton3D/hand_ik_L" index="0" unique_id=195278784]
+[node name="SUCRE D\'ORGE" parent="pere_noel_13/rig_pere_noel/Skeleton3D/hand_ik_L" index="0" unique_id=315906322]
 transform = Transform3D(0.5439929, -1.4696136, 0.9641917, 1.7186822, 0.23332404, -0.6140427, 0.36818513, 1.0821983, 1.4417499, -0.015475821, 0.13705221, 0.061650027)
+layers = 2
 
-[node name="AnimationPlayer" parent="pere_noel_13" index="1" unique_id=1868017653]
+[node name="pere_noel" parent="pere_noel_13/rig_pere_noel/Skeleton3D" index="1" unique_id=373765999]
+layers = 2
+
+[node name="AnimationPlayer" parent="pere_noel_13" index="1" unique_id=740078322]
 autoplay = &"rig_pere_noelAction"
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="pere_noel_13" unique_id=221321087]
@@ -273,7 +280,7 @@ spring_length = 3.5
 transform = Transform3D(1, 0, 0, 0, 0.9817092, 0.1903868, 0, -0.1903868, 0.9817092, 0, 1.6650379, 2.0596638)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1767093457]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8090335, 0)
-shape = SubResource("CapsuleShape3D_tqvmy")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8102542, -0.06137085)
+shape = SubResource("BoxShape3D_mnxuo")
 
 [editable path="pere_noel_13"]

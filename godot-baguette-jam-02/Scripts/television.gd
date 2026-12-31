@@ -20,32 +20,34 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if (Input.is_action_just_pressed("Stop") and poney.player_near_poney == true):
+	# scores affichés en fonction du jouet
+	if (Input.is_action_just_pressed("Stop") and poney.player_near == true):
 		score += 1
 		count.text = str(score)
 		count.text += "\n1 poney \n"
 
 			
-	if (Input.is_action_just_pressed("Stop") and bonhomme.player_near_bonhomme == true):
+	if (Input.is_action_just_pressed("Stop") and bonhomme.player_near == true):
 		score += 2
 		count.text = str(score)
 		count.text += "\n1 bonhomme \n"		
 
-	if (Input.is_action_just_pressed("Stop") and patate.player_near_patate == true):
+	if (Input.is_action_just_pressed("Stop") and patate.player_near == true):
 		score += 3
 		count.text = str(score)
 		count.text += "\n1 mr Patate \n"		
 		
-	if (Input.is_action_just_pressed("Stop") and voiture.player_near_voiture == true):
+	if (Input.is_action_just_pressed("Stop") and voiture.player_near == true):
 		score += 4
 		count.text = str(score)
 		count.text += "\n1 voiture \n"			
 		
-	if (Input.is_action_just_pressed("Stop") and helico.player_near_helico == true):
+	if (Input.is_action_just_pressed("Stop") and helico.player_near == true):
 		score += 5
 		count.text = str(score)
 		count.text += "\n1 helico \n"	
-		
+	
+	# scores affichés en fonction descoups donnés pendant le combat
 	if (player.player_combat_boss == true):	
 		count.text = "coups père Noel = "+ str(player.coups_donnes)
 		count.text += " \ncoups boss = " + str(boss.coups_boss)

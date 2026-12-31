@@ -12,17 +12,9 @@ collision_layer = 16
 collision_mask = 239
 script = ExtResource("1_0jedr")
 
-[node name="Area_bonhomme" type="Area3D" parent="." unique_id=787066819]
-collision_layer = 16
-collision_mask = 239
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area_bonhomme" unique_id=1191041244]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21945715, 0)
-shape = SubResource("CapsuleShape3D_pe210")
-
 [node name="jouet_humain_04" parent="." unique_id=904455718 instance=ExtResource("1_63ggd")]
 
-[node name="Skeleton3D" parent="jouet_humain_04/rig_bonhomme" parent_id_path=PackedInt32Array(904455718, 1875688650) index="0" unique_id=2128175306]
+[node name="Skeleton3D" parent="jouet_humain_04/rig_bonhomme" parent_id_path=PackedInt32Array(904455718, 1524205281) index="0" unique_id=634926249]
 bones/8/rotation = Quaternion(0.9561841, -6.9800855e-08, 2.2797194e-07, -0.29276612)
 bones/9/position = Vector3(-1.9807804e-09, 3.0268055e-09, 1.4882713e-09)
 bones/20/rotation = Quaternion(0.9561841, 6.9800855e-08, -2.2797194e-07, -0.29276612)
@@ -153,7 +145,7 @@ bones/221/position = Vector3(-0.054114696, 0.005213163, 0.1664226)
 bones/221/rotation = Quaternion(-0.14511605, 0.954742, 0.10056251, 0.23936632)
 bones/221/scale = Vector3(0.99999994, 24.442717, 1)
 
-[node name="bonhomme" parent="jouet_humain_04/rig_bonhomme/Skeleton3D" index="0" unique_id=1711659135]
+[node name="bonhomme" parent="jouet_humain_04/rig_bonhomme/Skeleton3D" index="0" unique_id=1803092368]
 layers = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1884090707]

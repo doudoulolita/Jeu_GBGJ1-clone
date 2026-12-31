@@ -6,7 +6,7 @@ extends CharacterBody3D
 @onready var deplace_poney: AnimationPlayer = $AnimationPlayer_poney
 @onready var anim_poney: AnimationPlayer = $poney_07/AnimationPlayer
 
-var player_near_poney: bool = false
+var player_near: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -15,15 +15,16 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:	
-	if (Input.is_action_just_pressed("Stop") and player_near_poney == true):
+	if (Input.is_action_just_pressed("Stop") and player_near == true):
 		deplace_poney.pause()
 		anim_poney.pause()
 
 func _on_area_player_body_entered(body: Node3D) -> void:
 	if(body.name=="Poney"):
-		player_near_poney = true
-
+		player_near = true
+		return
 
 func _on_area_player_body_exited(body: Node3D) -> void:
 	if(body.name=="Poney"):	
-		player_near_poney = false
+		player_near = false
+		return

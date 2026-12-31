@@ -7,7 +7,7 @@ extends CharacterBody3D
 @onready var anim_voiture_AV : AnimationPlayer = $Voiture_03/AnimationPlayer
 @onready var anim_voiture_AR : AnimationPlayer = $Voiture_03/AnimationPlayerAR
 
-var player_near_voiture: bool = false
+var player_near: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -17,15 +17,17 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:	
-	if (Input.is_action_just_pressed("Stop") and player_near_voiture == true):
+	if (Input.is_action_just_pressed("Stop") and player_near == true):
 		anim_voiture.pause()
 		anim_voiture_AV.pause()
 		anim_voiture_AR.pause()
 
 func _on_area_player_body_entered(body: Node3D) -> void:
 		if(body.name=="Voiture"):
-			player_near_voiture = true
+			player_near = true
+			return
 
 func _on_area_player_body_exited(body: Node3D) -> void:
 	if(body.name=="Voiture"):
-		player_near_voiture = false
+		player_near = false
+		return

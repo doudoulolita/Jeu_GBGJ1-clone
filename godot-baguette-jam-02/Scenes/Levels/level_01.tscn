@@ -66,7 +66,6 @@ tracks/1/keys = {
 [sub_resource type="Animation" id="Animation_clbrb"]
 resource_name = "deplacement_boss"
 length = 9.0
-loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -100,7 +99,6 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_6ag6h"]
 length = 0.001
-loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -163,7 +161,6 @@ _data = {
 
 [sub_resource type="Animation" id="Animation_7j1n4"]
 length = 0.001
-loop_mode = 2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -530,9 +527,6 @@ autoplay = &"aiguille-grandeAction"
 [node name="Player" parent="." unique_id=455204934 instance=ExtResource("13_flehy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4674654, -0.0066245794, 1.2876694)
 
-[node name="Area_player" parent="Player" index="0" unique_id=194729936]
-collision_layer = 2
-
 [node name="Skeleton3D" parent="Player/pere_noel_13/rig_pere_noel" parent_id_path=PackedInt32Array(455204934, 1401965815, 1012863296) index="0" unique_id=1026496640]
 bones/1/position = Vector3(0, 0, 0)
 bones/9/position = Vector3(1.2587407e-08, 1.8145685e-09, 1.458102e-08)
@@ -708,9 +702,6 @@ bones/221/position = Vector3(-0.38981074, 0.081683874, 0.90096384)
 bones/221/rotation = Quaternion(-0.26025906, 0.8856179, 0.15536183, 0.35186487)
 bones/221/scale = Vector3(0.99999994, 20.79818, 1.0000001)
 
-[node name="pere_noel" parent="Player/pere_noel_13/rig_pere_noel/Skeleton3D" index="1" unique_id=373765999]
-layers = 2
-
 [node name="Boss" parent="." unique_id=1155427576 instance=ExtResource("16_md046")]
 transform = Transform3D(-2.1175168, 0, -1.3289553, 0, 2.5, 0, 1.3289553, 0, -2.1175168, 1.7889342, 0, 1.8667135)
 
@@ -719,27 +710,21 @@ autoplay = &""
 
 [node name="AnimationPlayer_boss" type="AnimationPlayer" parent="Boss" unique_id=113964886]
 libraries/ = SubResource("AnimationLibrary_6kgcr")
-autoplay = &"deplacement_boss"
 
 [node name="Poney" parent="." unique_id=1525836086 instance=ExtResource("16_6ag6h")]
-transform = Transform3D(-1.2619889, -0.05823444, -0.8086982, 0.031877577, 1.4914056, -0.15714182, 0.8101653, -0.14939372, -1.2535205, 3.4107802, 0, 1.0614346)
+transform = Transform3D(-1.2619888, -0.05823444, -0.8086981, 0.03187757, 1.4914056, -0.1571418, 0.8101651, -0.14939372, -1.2535205, 3.4107802, 0, 1.0614346)
 
 [node name="AnimationPlayer_poney" type="AnimationPlayer" parent="Poney" unique_id=1313492371]
 libraries/ = SubResource("AnimationLibrary_6ag6h")
-autoplay = &"poney_deplacement"
 
 [node name="Bonhomme" parent="." unique_id=1504966411 instance=ExtResource("9_j5tiy")]
 transform = Transform3D(-1.3529276, 0, -0.6477553, 0, 1.5, 0, 0.6477553, 0, -1.3529276, 2.4726026, 0, 1.6631756)
-
-[node name="Area_bonhomme" parent="Bonhomme" index="0" unique_id=787066819]
-collision_layer = 0
 
 [node name="AnimationPlayer" parent="Bonhomme/jouet_humain_04" parent_id_path=PackedInt32Array(1504966411, 904455718) index="1" unique_id=294994870]
 autoplay = &"rig_bonhomme_marche"
 
 [node name="AnimationPlayer_bonhomme" type="AnimationPlayer" parent="Bonhomme" unique_id=428309464]
 libraries/ = SubResource("AnimationLibrary_7j1n4")
-autoplay = &"bonhomme_deplacement"
 
 [node name="Patate" parent="." unique_id=905935729 instance=ExtResource("13_ge2ro")]
 transform = Transform3D(-1.2634796, 0, -0.8084681, 0, 1.4999999, 0, 0.8084681, 0, -1.2634796, 2.963092, 0, 1.3572721)
@@ -749,7 +734,6 @@ layers = 32
 
 [node name="AnimationPlayer_patate" type="AnimationPlayer" parent="Patate" unique_id=79695755]
 libraries/ = SubResource("AnimationLibrary_bn014")
-autoplay = &"mr_patate_deplacement"
 
 [node name="Voiture" parent="." unique_id=583467997 instance=ExtResource("17_6ag6h")]
 transform = Transform3D(-0.71213174, 0, -0.36451113, 0, 0.8, 0, 0.36451113, 0, -0.71213174, 2.4111714, 0, 0.34445363)
@@ -765,7 +749,6 @@ transform = Transform3D(-0.29950848, 0, -0.017164316, 0, 0.29999995, 0, 0.017164
 
 [node name="AnimationPlayer_helico" type="AnimationPlayer" parent="Helico" unique_id=518393481]
 libraries/ = SubResource("AnimationLibrary_y1a27")
-autoplay = &"deplacement_helico"
 
 [connection signal="body_entered" from="Player/Area_player" to="Boss" method="_on_area_player_body_entered"]
 [connection signal="body_entered" from="Player/Area_player" to="Poney" method="_on_area_player_body_entered"]
@@ -779,17 +762,6 @@ autoplay = &"deplacement_helico"
 [connection signal="body_exited" from="Player/Area_player" to="Patate" method="_on_area_player_body_exited"]
 [connection signal="body_exited" from="Player/Area_player" to="Voiture" method="_on_area_player_body_exited"]
 [connection signal="body_exited" from="Player/Area_player" to="Helico" method="_on_area_player_body_exited"]
-[connection signal="body_entered" from="Boss/Area_boss" to="Player" method="_on_area_boss_body_entered"]
-[connection signal="body_exited" from="Boss/Area_boss" to="Player" method="_on_area_boss_body_exited"]
-[connection signal="body_entered" from="Poney/Area_poney" to="Player" method="_on_area_poney_body_entered"]
-[connection signal="body_entered" from="Bonhomme/Area_bonhomme" to="Player" method="_on_area_bonhomme_body_entered"]
-[connection signal="body_exited" from="Bonhomme/Area_bonhomme" to="Player" method="_on_area_bonhomme_body_exited"]
-[connection signal="body_entered" from="Patate/Area_patate" to="Player" method="_on_area_patate_body_entered"]
-[connection signal="body_exited" from="Patate/Area_patate" to="Player" method="_on_area_patate_body_exited"]
-[connection signal="body_entered" from="Voiture/Area_voiture" to="Player" method="_on_area_voiture_body_entered"]
-[connection signal="body_exited" from="Voiture/Area_voiture" to="Player" method="_on_area_voiture_body_exited"]
-[connection signal="body_entered" from="Helico/Area3D" to="Player" method="_on_area_3d_body_entered"]
-[connection signal="body_exited" from="Helico/Area3D" to="Player" method="_on_area_3d_body_exited"]
 
 [editable path="Fenetre"]
 [editable path="Fenetre/fenetre2"]
