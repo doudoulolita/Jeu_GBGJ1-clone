@@ -130,10 +130,17 @@ func _physics_process(_delta: float) -> void:
 				speed = 5.0
 
 	# Immobilisation des jouets avec	la touche J	
-
-	for key in tele.Jouets_dic.keys() :
-		var value = tele.Jouets_dic[key]
-		if (Input.is_action_just_pressed("Stop") and value == true):
+	var Jouets_dic = {
+		"poney" : poney.player_near,
+		"bonhomme" : bonhomme.player_near,
+		"mr patate" : patate.player_near,
+		"voiture" : voiture.player_near,
+		"helico" : helico.player_near
+	}
+	
+	for key in Jouets_dic.keys() :
+		var value = Jouets_dic[key]
+		if (Input.is_action_just_pressed("Stop") and value == true):			
 			$pere_noel_13.rotation.y = deg_to_rad(0)
 			anim2.play("rig_pere_noel_baisse")
 			

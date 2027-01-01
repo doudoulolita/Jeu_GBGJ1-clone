@@ -12,8 +12,7 @@ extends Node3D
 @onready var  helico = get_parent().get_node("Helico")
 
 var score = 0
-@onready var Jouets_dic = {}
-
+	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	count.text = ""
