@@ -12,15 +12,17 @@ extends Node3D
 @onready var  helico = get_parent().get_node("Helico")
 
 var score = 0
+@onready var Jouets_dic = {}
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	count.text = ""
 	score = 0
-	#player.etape_combat = 0
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	
 	# scores affichés en fonction du jouet
 	var Jouets_dic = {
 		"poney" : poney.player_near,
@@ -28,7 +30,7 @@ func _process(_delta: float) -> void:
 		"mr patate" : patate.player_near,
 		"voiture" : voiture.player_near,
 		"helico" : helico.player_near
-	}	
+	}
 
 	for key in Jouets_dic.keys() :
 		var value = Jouets_dic[key]

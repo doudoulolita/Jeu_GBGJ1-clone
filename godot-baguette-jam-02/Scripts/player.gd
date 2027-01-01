@@ -27,6 +27,7 @@ const JUMP_VELOCITY = 4.5
 
 var toy = ""
 
+
 var coups_donnes = 0
 var etape_combat = 0
 
@@ -128,11 +129,12 @@ func _physics_process(_delta: float) -> void:
 			else :
 				speed = 5.0
 
-	# Immobilisation des jouets avec	la touche J
-	if (bonhomme.player_near == true || poney.player_near == true || patate.player_near == true || voiture.player_near == true || helico.player_near == true):
-		if(Input.is_action_just_pressed("Stop")):
+	# Immobilisation des jouets avec	la touche J	
+
+	for key in tele.Jouets_dic.keys() :
+		var value = tele.Jouets_dic[key]
+		if (Input.is_action_just_pressed("Stop") and value == true):
 			$pere_noel_13.rotation.y = deg_to_rad(0)
 			anim2.play("rig_pere_noel_baisse")
-	 
-
+			
 	move_and_slide()	
